@@ -2,11 +2,7 @@ import React, { useState } from "react";
 import jsPDF from "jspdf";
 import "jspdf-autotable";
 
-// =========================================================
-// BUILT-IN CLINICAL REFERENCE RANGE DICTIONARY
-// =========================================================
 const STANDARD_CLINICAL_RANGES = {
-  // Complete Urine Analysis
   albumin: { refRange: "Nil / Absent", unit: "" },
   "urine albumin": { refRange: "Nil / Absent", unit: "" },
   "sugar (fasting)": { refRange: "Nil (70 - 100)", unit: "mg/dL" },
@@ -27,8 +23,6 @@ const STANDARD_CLINICAL_RANGES = {
   "ketone bodies": { refRange: "Absent (Negative)", unit: "" },
   "specific gravity": { refRange: "1.005 - 1.030", unit: "" },
   ph: { refRange: "4.5 - 8.0", unit: "" },
-
-  // Diabetes & Blood Sugar
   "fasting blood sugar": { refRange: "70 - 100", unit: "mg/dL" },
   "fasting blood sugar (fbs)": { refRange: "70 - 100", unit: "mg/dL" },
   fbs: { refRange: "70 - 100", unit: "mg/dL" },
@@ -40,8 +34,6 @@ const STANDARD_CLINICAL_RANGES = {
   rbs: { refRange: "70 - 140", unit: "mg/dL" },
   hba1c: { refRange: "4.0 - 5.6", unit: "%" },
   "hba1c (glycosylated haemoglobin)": { refRange: "4.0 - 5.6", unit: "%" },
-
-  // Lipid Profile
   "total cholesterol": { refRange: "< 200", unit: "mg/dL" },
   triglycerides: { refRange: "< 150", unit: "mg/dL" },
   "hdl cholesterol": { refRange: "40 - 60", unit: "mg/dL" },
@@ -50,8 +42,6 @@ const STANDARD_CLINICAL_RANGES = {
   "l.d.l.": { refRange: "80 - 130", unit: "mg/dL" },
   "vldl cholesterol": { refRange: "5 - 40", unit: "mg/dL" },
   "v.l.d.l.": { refRange: "5 - 40", unit: "mg/dL" },
-
-  // Complete Blood Count (CBC) & Hematology
   haemoglobin: { refRange: "13.0 - 17.0", unit: "g/dL" },
   "haemoglobin (hb)": { refRange: "13.0 - 17.0", unit: "g/dL" },
   hemoglobin: { refRange: "13.0 - 17.0", unit: "g/dL" },
@@ -73,8 +63,6 @@ const STANDARD_CLINICAL_RANGES = {
   basophils: { refRange: "0 - 1", unit: "%" },
   esr: { refRange: "0 - 20", unit: "mm/hr" },
   "esr (erythrocyte sedimentation rate)": { refRange: "0 - 20", unit: "mm/hr" },
-
-  // Liver Function Test (LFT)
   "total bilirubin": { refRange: "0.2 - 1.2", unit: "mg/dL" },
   "direct bilirubin": { refRange: "0.0 - 0.3", unit: "mg/dL" },
   "indirect bilirubin": { refRange: "0.2 - 0.9", unit: "mg/dL" },
@@ -87,8 +75,6 @@ const STANDARD_CLINICAL_RANGES = {
   "serum albumin": { refRange: "3.5 - 5.0", unit: "g/dL" },
   globulin: { refRange: "2.0 - 3.5", unit: "g/dL" },
   "a/g ratio": { refRange: "1.0 - 2.1", unit: "" },
-
-  // Renal / Kidney Function Test (RFT)
   "blood urea": { refRange: "15 - 40", unit: "mg/dL" },
   urea: { refRange: "15 - 40", unit: "mg/dL" },
   "serum creatinine": { refRange: "0.6 - 1.2", unit: "mg/dL" },
@@ -99,16 +85,12 @@ const STANDARD_CLINICAL_RANGES = {
   sodium: { refRange: "135 - 145", unit: "mEq/L" },
   potassium: { refRange: "3.5 - 5.1", unit: "mEq/L" },
   chloride: { refRange: "96 - 106", unit: "mEq/L" },
-
-  // Thyroid Profile
   t3: { refRange: "80 - 200", unit: "ng/dL" },
   "t3 (triiodothyronine)": { refRange: "80 - 200", unit: "ng/dL" },
   t4: { refRange: "5.1 - 14.1", unit: "ug/dL" },
   "t4 (thyroxine)": { refRange: "5.1 - 14.1", unit: "ug/dL" },
   tsh: { refRange: "0.4 - 4.5", unit: "uIU/mL" },
   "tsh (ultra sensitive)": { refRange: "0.4 - 4.5", unit: "uIU/mL" },
-
-  // Serology / Fever Profile
   "dengue n.s.1": { refRange: "Negative", unit: "" },
   "dengue ns1": { refRange: "Negative", unit: "" },
   "dengue igg": { refRange: "Negative", unit: "" },
@@ -191,7 +173,6 @@ let logoWatermarkDataUrl = null;
 let fallbackCrestDataUrl = null;
 let fallbackWatermarkDataUrl = null;
 
-// Preserves exact aspect ratio centered inside a square canvas
 const convertCrestToDataUrl = (
   img,
   alpha = 1.0,
@@ -211,15 +192,23 @@ const convertCrestToDataUrl = (
 
     ctx.globalAlpha = alpha;
 
-    const w = img.naturalWidth || 400;
-    const h = img.naturalHeight || 400;
-    const scale = Math.min(targetSize / w, targetSize / h);
-    const drawW = w * scale;
-    const drawH = h * scale;
-    const dx = (targetSize - drawW) / 2;
-    const dy = (targetSize - drawH) / 2;
+    const w = img.naturalWidth;
+    const h = img.naturalHeight;
+    const sourceSize = w > h * 1.35 ? h : Math.min(w, h);
+    const sx = w > h * 1.35 ? 0 : Math.max(0, (w - sourceSize) / 2);
+    const sy = Math.max(0, (h - sourceSize) / 2);
 
-    ctx.drawImage(img, 0, 0, w, h, dx, dy, drawW, drawH);
+    ctx.drawImage(
+      img,
+      sx,
+      sy,
+      sourceSize,
+      sourceSize,
+      0,
+      0,
+      targetSize,
+      targetSize
+    );
     return canvas.toDataURL("image/png");
   } catch (e) {
     return null;
@@ -232,8 +221,7 @@ if (typeof window !== "undefined") {
   lgImg.onload = () => {
     if (lgImg.naturalWidth > 40) {
       logoDataUrl = convertCrestToDataUrl(lgImg, 1.0, 600, false);
-      // Clean 5% opacity watermark flattened on white for dead-center placement
-      logoWatermarkDataUrl = convertCrestToDataUrl(lgImg, 0.05, 700, true);
+      logoWatermarkDataUrl = convertCrestToDataUrl(lgImg, 0.055, 700, true);
     }
   };
   lgImg.src = "/logo.png";
@@ -245,7 +233,7 @@ if (typeof window !== "undefined") {
   const svgUrl = URL.createObjectURL(svgBlob);
   svgImg.onload = () => {
     fallbackCrestDataUrl = convertCrestToDataUrl(svgImg, 1.0, 480, false);
-    fallbackWatermarkDataUrl = convertCrestToDataUrl(svgImg, 0.05, 600, true);
+    fallbackWatermarkDataUrl = convertCrestToDataUrl(svgImg, 0.055, 600, true);
     URL.revokeObjectURL(svgUrl);
   };
   svgImg.src = svgUrl;
@@ -297,9 +285,8 @@ const triggerDirectBrowserPrint = (docPdf) => {
     printFrame.style.position = "fixed";
     printFrame.style.right = "0";
     printFrame.style.bottom = "0";
-    printFrame.style.width = "1px";
-    printFrame.style.height = "1px";
-    printFrame.style.opacity = "0";
+    printFrame.style.width = "0";
+    printFrame.style.height = "0";
     printFrame.style.border = "0";
     printFrame.src = blobUrl;
 
@@ -311,7 +298,7 @@ const triggerDirectBrowserPrint = (docPdf) => {
         } catch (err) {
           window.open(blobUrl, "_blank");
         }
-      }, 400);
+      }, 300);
     };
 
     document.body.appendChild(printFrame);
@@ -322,72 +309,53 @@ const triggerDirectBrowserPrint = (docPdf) => {
   }
 };
 
-// =========================================================
-// 1. MATHEMATICALLY CENTERED HEADER & MIDDLE WATERMARK
-// =========================================================
 export const drawSriBalajiLetterhead = (docPdf, useLetterhead = true) => {
   if (!useLetterhead) return;
 
   const activeCrest = logoDataUrl || fallbackCrestDataUrl;
   const activeWatermark = logoWatermarkDataUrl || fallbackWatermarkDataUrl;
 
-  // A. Exact Middle-of-Page Watermark (Centered at X=105mm, Y=148mm, Size=78x78mm)
   if (activeWatermark) {
     try {
-      const wmSize = 78;
-      const wmX = (210 - wmSize) / 2; // 66mm
-      const wmY = (297 - wmSize) / 2; // 109.5mm (Dead center of A4)
-      docPdf.addImage(activeWatermark, "PNG", wmX, wmY, wmSize, wmSize);
+      docPdf.addImage(activeWatermark, "PNG", 66, 94, 78, 78);
     } catch (e) {}
   }
 
-  // B. Dynamically Centered Top Header [Circular Logo + SRI BALAJI / CLINICAL LABORATORY]
   const logoSize = 22;
-  const gap = 3.5;
+  const gap = 4;
 
   docPdf.setFont("times", "bold");
   docPdf.setFontSize(24);
   const titleStr = "SRI BALAJI";
-  const titleWidth = docPdf.getTextWidth(titleStr);
+  const titleW = docPdf.getTextWidth(titleStr);
 
   docPdf.setFont("helvetica", "bold");
-  docPdf.setFontSize(10.2);
+  docPdf.setFontSize(10.5);
   const subStr = "CLINICAL LABORATORY";
-  const subWidth = docPdf.getTextWidth(subStr);
+  const subW = docPdf.getTextWidth(subStr);
 
-  const textColWidth = Math.max(titleWidth, subWidth);
-  const totalHeaderWidth = logoSize + gap + textColWidth;
+  const textBlockW = Math.max(titleW, subW);
+  const totalGroupW = logoSize + gap + textBlockW;
 
-  // Exact starting X so the combined [Logo + Text] unit sits dead-center at 105mm
-  const headerStartX = (210 - totalHeaderWidth) / 2;
-  const textCenterX = headerStartX + logoSize + gap + textColWidth / 2;
+  const groupStartX = (210 - totalGroupW) / 2;
+  const textStartX = groupStartX + logoSize + gap;
 
   if (activeCrest) {
     try {
-      docPdf.addImage(
-        activeCrest,
-        "PNG",
-        headerStartX,
-        6.5,
-        logoSize,
-        logoSize
-      );
+      docPdf.addImage(activeCrest, "PNG", groupStartX, 6.5, logoSize, logoSize);
     } catch (e) {}
   }
 
-  // Draw "SRI BALAJI" centered in the text column
   docPdf.setFont("times", "bold");
   docPdf.setFontSize(24);
-  docPdf.setTextColor(15, 45, 74); // Deep Navy #0f2d4a
-  docPdf.text(titleStr, textCenterX, 16.5, { align: "center" });
+  docPdf.setTextColor(15, 45, 74);
+  docPdf.text(titleStr, textStartX, 16.8);
 
-  // Draw "CLINICAL LABORATORY" centered directly underneath "SRI BALAJI"
   docPdf.setFont("helvetica", "bold");
-  docPdf.setFontSize(10.2);
-  docPdf.setTextColor(13, 92, 133); // Clinical Teal #0d5c85
-  docPdf.text(subStr, textCenterX, 23, { align: "center" });
+  docPdf.setFontSize(10.5);
+  docPdf.setTextColor(13, 92, 133);
+  docPdf.text(subStr, textStartX, 23.2);
 
-  // C. Centered Ornamental Divider with Gold Diamond at X=105mm
   docPdf.setDrawColor(15, 45, 74);
   docPdf.setLineWidth(0.35);
   docPdf.line(14, 31, 102.5, 31);
@@ -402,66 +370,59 @@ export const drawSriBalajiLetterhead = (docPdf, useLetterhead = true) => {
   docPdf.triangle(103.2, 31.3, 105, 30.1, 105, 32.5, "F");
   docPdf.triangle(106.8, 31.3, 105, 30.1, 105, 32.5, "F");
 
-  // D. Centered Contact Strip
   docPdf.setFont("helvetica", "normal");
-  docPdf.setFontSize(8);
+  docPdf.setFontSize(7.8);
   docPdf.setTextColor(15, 45, 74);
   docPdf.text(
-    "Sathiraju Complex, Main Road, Kothapeta  •  Ph: +91 9849923729  •  Email: prasad balajilab@gmail.com",
+    "Sathiraju Complex, Main Road, Kothapeta  •  Ph: +91 9849923729  •  Email: prasad.balajilab@gmail.com",
     105,
-    36,
+    35.8,
     { align: "center" }
   );
 };
 
-// =========================================================
-// 2. SAFE-MARGIN BOTTOM FOOTER (VISIBLE IN ALL PRINT & PDF TABS)
-// Drawn at Y=275mm–282mm so printers never clip it!
-// =========================================================
 export const drawSriBalajiFooter = (
   docPdf,
   useLetterhead = true,
   includeSignature = true
 ) => {
   if (includeSignature) {
-    const sigY = 261;
+    const sigY = 259;
     docPdf.setDrawColor(15, 45, 74);
     docPdf.setLineWidth(0.35);
-    docPdf.line(142, sigY, 194, sigY);
+    docPdf.line(140, sigY, 194, sigY);
 
     docPdf.setFont("helvetica", "bold");
     docPdf.setFontSize(9);
     docPdf.setTextColor(15, 45, 74);
-    docPdf.text("Authorized Signatory", 168, sigY + 4.5, { align: "center" });
+    docPdf.text("Authorized Signatory", 167, sigY + 4.5, { align: "center" });
 
     docPdf.setFont("helvetica", "normal");
     docPdf.setFontSize(7.5);
     docPdf.setTextColor(100, 116, 139);
-    docPdf.text("Sri Balaji Clinical Laboratory", 168, sigY + 8.5, {
+    docPdf.text("Sri Balaji Clinical Laboratory", 167, sigY + 8.5, {
       align: "center"
     });
   }
 
   if (!useLetterhead) return;
 
-  // Side Navy Lines + TRUST • ACCURACY • CARE (Y = 275.5mm)
   docPdf.setDrawColor(15, 45, 74);
   docPdf.setLineWidth(0.45);
-  docPdf.line(14, 275.5, 68, 275.5);
-  docPdf.line(142, 275.5, 196, 275.5);
+  docPdf.line(14, 274.5, 68, 274.5);
+  docPdf.line(142, 274.5, 196, 274.5);
 
   docPdf.setFont("helvetica", "bold");
   docPdf.setFontSize(8);
   docPdf.setTextColor(15, 45, 74);
-  docPdf.text("TRUST   •   ACCURACY   •   CARE", 105, 276.4, {
+  docPdf.text("TRUST   •   ACCURACY   •   CARE", 105, 275.4, {
     align: "center"
   });
 
-  // Slim Gold & Navy Bottom Stripes (Y = 279mm - 282mm, 15mm inside paper edge)
   docPdf.setFillColor(197, 155, 70);
-  docPdf.rect(14, 279.0, 182, 0.9, "F");
+  docPdf.rect(14, 278.0, 182, 0.9, "F");
   docPdf.setFillColor(15, 45, 74);
-  docPdf.rect(14, 279.9, 182, 2.1, "F");
+  docPdf.rect(14, 278.9, 182, 2.2, "F");
 };
 
 export const getTestKey = (t, idx) => {
@@ -547,6 +508,7 @@ export const buildCatalogMaps = (categories, packages) => {
         const itemObj = {
           ...t,
           id: t.id ? String(t.id) : t.name.trim(),
+          kitPrice: Number(t.kitPrice || 0),
           refRange: resolved.refRange,
           unit: resolved.unit,
           category: groupTitle,
@@ -577,6 +539,7 @@ export const buildCatalogMaps = (categories, packages) => {
 
   const formattedPackages = (packages || []).map((p) => ({
     ...p,
+    kitPrice: Number(p.kitPrice || 0),
     isPinned: Boolean(p.isPinned),
     isPackage: true
   }));
@@ -682,24 +645,17 @@ export const expandToIndividualTests = (
   return uniqueTests;
 };
 
-// ==========================================
-// INTERNAL BUILDERS FOR REPORT & BILL PDF
-// ==========================================
 const buildReportPdfDocument = (
   patient,
   tests,
   results,
   useLetterhead = true
 ) => {
-  const docPdf = new jsPDF({
-    orientation: "portrait",
-    unit: "mm",
-    format: "a4"
-  });
+  const docPdf = new jsPDF();
 
   drawSriBalajiLetterhead(docPdf, useLetterhead);
 
-  const startY = useLetterhead ? 43 : 20;
+  const startY = useLetterhead ? 42 : 20;
 
   docPdf.setDrawColor(203, 213, 225);
   docPdf.setLineWidth(0.3);
@@ -771,7 +727,7 @@ const buildReportPdfDocument = (
 
   docPdf.autoTable({
     startY: startY + 18,
-    margin: { top: 43, bottom: 40, left: 14, right: 14 },
+    margin: { top: 42, bottom: 42, left: 14, right: 14 },
     head: [
       ["Test Description", "Result Value", "Flag", "Reference Range", "Unit"]
     ],
@@ -784,16 +740,12 @@ const buildReportPdfDocument = (
       lineColor: [203, 213, 225],
       lineWidth: 0.2,
       fontSize: 8.8,
-      cellPadding: 2.1
+      cellPadding: 2.0
     },
     willDrawPage: function (data) {
       if (data.pageNumber > 1 && useLetterhead) {
         drawSriBalajiLetterhead(docPdf, true);
       }
-    },
-    didDrawPage: function () {
-      // Drawn inside didDrawPage so every page in Print & Download gets the footer!
-      drawSriBalajiFooter(docPdf, useLetterhead, true);
     },
     didParseCell: function (data) {
       if (data.section === "body") {
@@ -819,48 +771,50 @@ const buildReportPdfDocument = (
     }
   });
 
+  const totalPages = docPdf.internal.getNumberOfPages();
+  for (let i = 1; i <= totalPages; i++) {
+    docPdf.setPage(i);
+    drawSriBalajiFooter(docPdf, useLetterhead, i === totalPages);
+  }
+
   return docPdf;
 };
 
 const buildBillPdfDocument = (booking) => {
-  const docPdf = new jsPDF({
-    orientation: "portrait",
-    unit: "mm",
-    format: "a4"
-  });
+  const docPdf = new jsPDF();
 
   drawSriBalajiLetterhead(docPdf, true);
 
   docPdf.setFont("helvetica", "bold");
   docPdf.setFontSize(11);
   docPdf.setTextColor(15, 45, 74);
-  docPdf.text("PATIENT BILL / PAYMENT RECEIPT", 105, 43, { align: "center" });
+  docPdf.text("PATIENT BILL / PAYMENT RECEIPT", 105, 42, { align: "center" });
 
   docPdf.setDrawColor(203, 213, 225);
   docPdf.setLineWidth(0.3);
-  docPdf.roundedRect(14, 46, 182, 18.5, 2, 2, "S");
+  docPdf.roundedRect(14, 45, 182, 18.5, 2, 2, "S");
 
   docPdf.setFont("helvetica", "bold");
   docPdf.setFontSize(9);
   docPdf.setTextColor(15, 45, 74);
-  docPdf.text(`Patient Name : ${booking.name || "N/A"}`, 18, 51);
+  docPdf.text(`Patient Name : ${booking.name || "N/A"}`, 18, 50);
   docPdf.text(
     `Age / Gender : ${booking.age || "N/A"} Yrs / ${booking.gender || "N/A"}`,
     18,
-    56.5
+    55.5
   );
-  docPdf.text(`Phone        : ${booking.phone || "N/A"}`, 18, 62);
+  docPdf.text(`Phone        : ${booking.phone || "N/A"}`, 18, 61);
 
   docPdf.text(
     `Receipt / ID : ${booking.clinicalId || booking.bookingRef || "N/A"}`,
     120,
-    51
+    50
   );
-  docPdf.text(`Date         : ${booking.date || "N/A"}`, 120, 56.5);
+  docPdf.text(`Date         : ${booking.date || "N/A"}`, 120, 55.5);
   docPdf.text(
     `Collection   : ${booking.collectionType === "home" ? "Home Visit" : "Lab Visit"}`,
     120,
-    62
+    61
   );
 
   const items =
@@ -875,8 +829,8 @@ const buildBillPdfDocument = (booking) => {
   ]);
 
   docPdf.autoTable({
-    startY: 68,
-    margin: { top: 43, bottom: 40, left: 14, right: 14 },
+    startY: 67,
+    margin: { top: 42, bottom: 42, left: 14, right: 14 },
     head: [["#", "Test / Health Package Description", "Amount"]],
     body: bodyData,
     theme: "grid",
@@ -886,9 +840,6 @@ const buildBillPdfDocument = (booking) => {
       if (data.pageNumber > 1) {
         drawSriBalajiLetterhead(docPdf, true);
       }
-    },
-    didDrawPage: function () {
-      drawSriBalajiFooter(docPdf, true, true);
     }
   });
 
@@ -919,7 +870,7 @@ const buildBillPdfDocument = (booking) => {
 
   docPdf.autoTable({
     startY: docPdf.lastAutoTable.finalY + 5,
-    margin: { left: 110, right: 14, bottom: 40 },
+    margin: { left: 110, right: 14, bottom: 42 },
     body: summaryRows,
     theme: "plain",
     styles: {
@@ -941,6 +892,12 @@ const buildBillPdfDocument = (booking) => {
       }
     }
   });
+
+  const totalPages = docPdf.internal.getNumberOfPages();
+  for (let i = 1; i <= totalPages; i++) {
+    docPdf.setPage(i);
+    drawSriBalajiFooter(docPdf, true, i === totalPages);
+  }
 
   return docPdf;
 };
