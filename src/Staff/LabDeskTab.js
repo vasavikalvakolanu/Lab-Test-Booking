@@ -41,7 +41,6 @@ export function LabDeskTab({
     cashPaid: 0,
     upiPaid: 0,
     discount: 0,
-    kitPrice: 0,
     deliveryFee: 0
   });
 
@@ -59,20 +58,10 @@ export function LabDeskTab({
     const currentCart =
       b.cartItems && b.cartItems.length > 0 ? b.cartItems : b.tests || [];
     setEditableTests(currentCart);
-
-    const catalogKitSum = currentCart.reduce(
-      (sum, t) => sum + Number(t.kitPrice || 0),
-      0
-    );
-
     setEditPayment({
       cashPaid: Number(b.cashPaid || 0),
       upiPaid: Number(b.upiPaid || 0),
       discount: Number(b.discount || 0),
-      kitPrice:
-        b.kitPrice !== undefined && b.kitPrice !== null
-          ? Number(b.kitPrice)
-          : catalogKitSum,
       deliveryFee: Number(b.deliveryFee || 0)
     });
   };
@@ -112,13 +101,11 @@ export function LabDeskTab({
             (processingBooking.subtotal || processingBooking.total)) ||
             0
         );
-  const liveKitPrice = Math.max(0, Number(editPayment.kitPrice || 0));
   const liveDiscount = Math.min(
     liveGrossSubtotal,
     Math.max(0, Number(editPayment.discount || 0))
   );
   const liveDiscountedNetPrice = Math.max(0, liveGrossSubtotal - liveDiscount);
-  const liveCommissionableBase = Math.max(0, liveGrossSubtotal - liveKitPrice);
   const liveDeliveryFee =
     editPatient.collectionType === "home"
       ? Number(editPayment.deliveryFee || 0)
@@ -139,7 +126,7 @@ export function LabDeskTab({
     const newFlatTests = expandTests(editableTests);
 
     const logEntry = {
-      action: `Modified Record & Billing (Original: ₹${liveGrossSubtotal}, Kit: ₹${liveKitPrice}, Discount: ₹${liveDiscount}, Net Bill: ₹${liveDiscountedNetPrice})`,
+      action: `Modified Record & Billing (Gross: ₹${liveGrossSubtotal}, Discount: ₹${liveDiscount}, Net Bill: ₹${liveDiscountedNetPrice})`,
       by: userEmail,
       time: new Date().toISOString()
     };
@@ -157,7 +144,6 @@ export function LabDeskTab({
       cartItems: editableTests,
       tests: newFlatTests,
       subtotal: liveGrossSubtotal,
-      kitPrice: liveKitPrice,
       discount: liveDiscount,
       discountedTotal: liveDiscountedNetPrice,
       deliveryFee: liveDeliveryFee,
@@ -180,7 +166,7 @@ export function LabDeskTab({
 
     setEditMode(false);
     fetchData();
-    alert("Patient details, tests, kit price, and discount updated!");
+    alert("Patient details, tests, and discount updated!");
   };
 
   const saveResults = async () => {
@@ -223,7 +209,7 @@ export function LabDeskTab({
               <th className="p-4 font-bold text-slate-600">Clinical ID</th>
               <th className="p-4 font-bold text-slate-600">Patient</th>
               <th className="p-4 font-bold text-slate-600">
-                Billing &amp; Kit / Disc
+                Billing &amp; Discount
               </th>
               <th className="p-4 font-bold text-slate-600">Required Tests</th>
               <th className="p-4 text-right">Action</th>
@@ -253,11 +239,6 @@ export function LabDeskTab({
                     <span className="font-bold text-slate-800 block">
                       Net: ₹{b.total || 0}
                     </span>
-                    {Number(b.kitPrice || 0) > 0 && (
-                      <span className="text-slate-600 font-semibold block">
-                        Kit: ₹{b.kitPrice}
-                      </span>
-                    )}
                     {Number(b.discount || 0) > 0 && (
                       <span className="text-amber-700 font-bold">
                         Disc: &minus;₹{b.discount}
@@ -277,7 +258,7 @@ export function LabDeskTab({
                       }}
                       className="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-3 py-2 rounded font-bold text-xs transition"
                     >
-                      🏷️ Edit Billing / Kit / Disc
+                      🏷️ Add Discount / Edit
                     </button>
                     <button
                       onClick={() => openPatientRecord(b)}
@@ -318,11 +299,6 @@ export function LabDeskTab({
             </span>
             <span className="bg-white px-2.5 py-1 rounded border font-bold text-slate-800">
               Net Bill: ₹{processingBooking.total || 0}
-              {Number(processingBooking.kitPrice || 0) > 0 && (
-                <span className="text-slate-500 ml-1">
-                  (Kit: ₹{processingBooking.kitPrice})
-                </span>
-              )}
               {Number(processingBooking.discount || 0) > 0 && (
                 <span className="text-amber-700 ml-1">
                   (Disc: &minus;₹{processingBooking.discount})
@@ -355,7 +331,7 @@ export function LabDeskTab({
               }}
               className="text-amber-900 font-bold border border-amber-300 bg-amber-100 hover:bg-amber-200 px-4 py-2 rounded shadow-sm text-sm transition"
             >
-              🏷️ Modify Patient, Kit, Discount &amp; Billing
+              🏷️ Modify Patient, Discount &amp; Billing
             </button>
           )}
         </div>
@@ -365,7 +341,7 @@ export function LabDeskTab({
         <div className="mb-6 border-2 border-emerald-500 bg-emerald-50/70 rounded-xl p-5 shadow-inner">
           <div className="flex justify-between items-center border-b border-emerald-200 pb-2 mb-4">
             <h3 className="font-bold text-emerald-950 text-base">
-              Modify Patient Details, Referring Doctor, Tests, Kit Price &amp;
+              Modify Patient Details, Referring Doctor, Tests &amp; Late-Stage
               Discount
             </h3>
             <span className="text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded">
@@ -500,11 +476,6 @@ export function LabDeskTab({
                   );
                   if (t) {
                     setEditableTests([...editableTests, t]);
-                    setEditPayment((prev) => ({
-                      ...prev,
-                      kitPrice:
-                        Number(prev.kitPrice || 0) + Number(t.kitPrice || 0)
-                    }));
                   }
                 }}
                 className="w-full p-2 border rounded text-sm outline-none mb-4 bg-white"
@@ -531,18 +502,11 @@ export function LabDeskTab({
                       </span>
                     </span>
                     <button
-                      onClick={() => {
+                      onClick={() =>
                         setEditableTests(
                           editableTests.filter((_, i) => i !== idx)
-                        );
-                        setEditPayment((prev) => ({
-                          ...prev,
-                          kitPrice: Math.max(
-                            0,
-                            Number(prev.kitPrice || 0) - Number(t.kitPrice || 0)
-                          )
-                        }));
-                      }}
+                        )
+                      }
                       className="text-red-500 font-bold hover:bg-red-50 px-2 rounded"
                     >
                       &times; Remove
@@ -553,43 +517,28 @@ export function LabDeskTab({
             </div>
 
             <div className="bg-white p-4 rounded-lg border shadow-sm">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-                <div className="bg-slate-50 border border-slate-300 p-2.5 rounded-lg">
-                  <label className="text-[11px] font-extrabold text-slate-800 block">
-                    🧪 KIT PRICE (₹)
+              <div className="bg-amber-50 border border-amber-300 p-3 rounded-lg mb-4 flex items-center justify-between">
+                <div>
+                  <label className="text-xs font-extrabold text-amber-900 block">
+                    🏷️ PATIENT DISCOUNT AMOUNT (₹)
                   </label>
-                  <input
-                    type="number"
-                    min="0"
-                    value={editPayment.kitPrice}
-                    onChange={(e) =>
-                      setEditPayment({
-                        ...editPayment,
-                        kitPrice: e.target.value
-                      })
-                    }
-                    className="w-full p-1.5 border border-slate-300 rounded text-right font-extrabold text-sm text-slate-900 bg-white outline-none mt-1"
-                  />
+                  <span className="text-[11px] text-amber-800">
+                    Deducted from patient bill
+                  </span>
                 </div>
-
-                <div className="bg-amber-50 border border-amber-300 p-2.5 rounded-lg">
-                  <label className="text-[11px] font-extrabold text-amber-900 block">
-                    🏷️ DISCOUNT (₹)
-                  </label>
-                  <input
-                    type="number"
-                    min="0"
-                    max={liveGrossSubtotal}
-                    value={editPayment.discount}
-                    onChange={(e) =>
-                      setEditPayment({
-                        ...editPayment,
-                        discount: e.target.value
-                      })
-                    }
-                    className="w-full p-1.5 border border-amber-400 rounded text-right font-extrabold text-sm text-amber-950 bg-white outline-none mt-1"
-                  />
-                </div>
+                <input
+                  type="number"
+                  min="0"
+                  max={liveGrossSubtotal}
+                  value={editPayment.discount}
+                  onChange={(e) =>
+                    setEditPayment({
+                      ...editPayment,
+                      discount: e.target.value
+                    })
+                  }
+                  className="w-28 p-2 border-2 border-amber-400 rounded text-right font-extrabold text-base text-amber-950 bg-white outline-none"
+                />
               </div>
 
               <div className="grid grid-cols-2 gap-4 mb-4">
@@ -629,16 +578,8 @@ export function LabDeskTab({
 
               <div className="border-t pt-3 mb-4 space-y-1.5 text-xs">
                 <div className="flex justify-between text-slate-600">
-                  <span>Original Cost (Subtotal):</span>
+                  <span>Gross Tests Subtotal:</span>
                   <span className="font-bold">₹{liveGrossSubtotal}</span>
-                </div>
-                <div className="flex justify-between text-slate-600">
-                  <span>Kit Price:</span>
-                  <span className="font-bold">₹{liveKitPrice}</span>
-                </div>
-                <div className="flex justify-between text-blue-800 font-bold">
-                  <span>Doctor Comm. Base (Orig &minus; Kit):</span>
-                  <span>₹{liveCommissionableBase}</span>
                 </div>
                 <div className="flex justify-between text-amber-700 font-bold">
                   <span>Discount Applied:</span>
