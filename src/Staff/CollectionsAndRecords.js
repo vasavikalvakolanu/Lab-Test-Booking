@@ -108,10 +108,10 @@ export function PastRecordsTab({
   const [recordDate, setRecordDate] = useState("");
   const [useLetterhead, setUseLetterhead] = useState(true);
 
-  // Late-stage inline discount & payment editor state
   const [discountEditId, setDiscountEditId] = useState(null);
   const [lateBillingForm, setLateBillingForm] = useState({
     discount: 0,
+    kitPrice: 0,
     cashPaid: 0,
     upiPaid: 0
   });
@@ -135,9 +135,18 @@ export function PastRecordsTab({
   });
 
   const openLateBillingEditor = (b) => {
+    const items = b.cartItems || b.tests || [];
+    const catalogKitSum = items.reduce(
+      (sum, t) => sum + Number(t.kitPrice || 0),
+      0
+    );
     setDiscountEditId(b.id);
     setLateBillingForm({
       discount: Number(b.discount || 0),
+      kitPrice:
+        b.kitPrice !== undefined && b.kitPrice !== null
+          ? Number(b.kitPrice)
+          : catalogKitSum,
       cashPaid: Number(b.cashPaid || 0),
       upiPaid: Number(b.upiPaid || 0)
     });
@@ -155,6 +164,7 @@ export function PastRecordsTab({
       grossSubtotal,
       Math.max(0, Number(lateBillingForm.discount || 0))
     );
+    const newKitPrice = Math.max(0, Number(lateBillingForm.kitPrice || 0));
     const discountedNetPrice = Math.max(0, grossSubtotal - newDiscount);
     const deliveryFee = Number(b.deliveryFee || 0);
     const newTotal = discountedNetPrice + deliveryFee;
@@ -166,13 +176,14 @@ export function PastRecordsTab({
     await updateDoc(doc(db, "bookings", b.id), {
       subtotal: grossSubtotal,
       discount: newDiscount,
+      kitPrice: newKitPrice,
       discountedTotal: discountedNetPrice,
       total: newTotal,
       cashPaid: newCash,
       upiPaid: newUpi,
       balanceDue: newBalance,
       history: arrayUnion({
-        action: `Late-Stage Discount & Payment Updated (Gross: ₹${grossSubtotal}, Discount: ₹${newDiscount}, Discounted Price: ₹${discountedNetPrice}, Balance Due: ₹${newBalance})`,
+        action: `Late-Stage Billing Updated (Original: ₹${grossSubtotal}, Kit: ₹${newKitPrice}, Discount: ₹${newDiscount}, Net Bill: ₹${discountedNetPrice}, Balance Due: ₹${newBalance})`,
         by: userEmail,
         time: new Date().toISOString()
       })
@@ -299,8 +310,14 @@ export function PastRecordsTab({
   };
 
   const handleUnlock = async (b) => {
+    if (!perms.canUnlock) {
+      return alert(
+        "Access Restricted: Only authorized accounts can unlock and modify finalized reports."
+      );
+    }
+
     const msg =
-      "Open this record in the Lab Result Desk Modify Panel to edit patient details, referring doctor, tests, or discount?";
+      "Open this record in the Lab Result Desk Modify Panel to edit patient details, referring doctor, tests, kit price, or discount?";
     if (!window.confirm(msg)) return;
 
     const unpackedTests = expandTests(b.tests || b.cartItems || []);
@@ -369,7 +386,7 @@ export function PastRecordsTab({
               <th className="p-4 font-bold text-slate-600">ID / Date</th>
               <th className="p-4 font-bold text-slate-600">Patient</th>
               <th className="p-4 font-bold text-slate-600">
-                Billing &amp; Discount
+                Billing &amp; Kit / Disc
               </th>
               <th className="p-4 font-bold text-slate-600">Print Status</th>
               <th className="p-4 text-right">Authorized Actions</th>
@@ -419,6 +436,11 @@ export function PastRecordsTab({
                         <span className="font-bold text-slate-800 block">
                           Net: ₹{b.total || 0}
                         </span>
+                        {Number(b.kitPrice || 0) > 0 && (
+                          <span className="text-[11px] font-semibold text-slate-600 block">
+                            Kit Price: ₹{b.kitPrice}
+                          </span>
+                        )}
                         {Number(b.discount || 0) > 0 && (
                           <span className="text-[11px] font-bold text-amber-700 block">
                             Orig: ₹{grossAmt} | Disc: &minus;₹{b.discount}
@@ -467,7 +489,7 @@ export function PastRecordsTab({
                             }
                             className="bg-amber-50 border border-amber-300 text-amber-900 hover:bg-amber-100 px-2.5 py-1.5 rounded text-xs font-bold transition"
                           >
-                            🏷️ Discount / Pay
+                            🏷️ Kit / Disc / Pay
                           </button>
 
                           <button
@@ -488,13 +510,15 @@ export function PastRecordsTab({
                             </button>
                           )}
 
-                          <button
-                            type="button"
-                            onClick={() => handleUnlock(b)}
-                            className="bg-white border text-slate-600 hover:bg-slate-100 px-2.5 py-1.5 rounded text-xs font-bold transition"
-                          >
-                            🔓 Modify
-                          </button>
+                          {perms.canUnlock && (
+                            <button
+                              type="button"
+                              onClick={() => handleUnlock(b)}
+                              className="bg-white border text-slate-600 hover:bg-slate-100 px-2.5 py-1.5 rounded text-xs font-bold transition"
+                            >
+                              🔓 Unlock
+                            </button>
+                          )}
 
                           {perms.canPrint && (
                             <button
@@ -519,7 +543,6 @@ export function PastRecordsTab({
                       </td>
                     </tr>
 
-                    {/* INLINE LATE-STAGE DISCOUNT & PAYMENT BAR */}
                     {discountEditId === b.id && (
                       <tr className="bg-amber-50/70">
                         <td
@@ -529,12 +552,12 @@ export function PastRecordsTab({
                           <div className="flex flex-wrap items-center justify-between gap-4">
                             <div>
                               <h4 className="text-xs font-extrabold text-amber-950 uppercase">
-                                Late-Stage Discount &amp; Payment Settlement —{" "}
-                                {b.name}
+                                Late-Stage Kit Price, Discount &amp; Payment
+                                Settlement — {b.name}
                               </h4>
                               <p className="text-[11px] text-slate-600">
-                                Original Subtotal: <b>₹{grossAmt}</b> | New
-                                Discounted Total:{" "}
+                                Original Cost: <b>₹{grossAmt}</b> | New
+                                Discounted Bill:{" "}
                                 <b className="text-emerald-700">
                                   ₹
                                   {Math.max(
@@ -543,11 +566,37 @@ export function PastRecordsTab({
                                       Number(lateBillingForm.discount || 0)
                                   )}
                                 </b>{" "}
-                                (Automatically updates Doctor Ledger)
+                                | Doctor Comm. Base:{" "}
+                                <b className="text-blue-800">
+                                  ₹
+                                  {Math.max(
+                                    0,
+                                    grossAmt -
+                                      Number(lateBillingForm.kitPrice || 0)
+                                  )}
+                                </b>
                               </p>
                             </div>
 
                             <div className="flex flex-wrap items-center gap-3">
+                              <div>
+                                <label className="block text-[10px] font-bold text-slate-700">
+                                  KIT PRICE (₹)
+                                </label>
+                                <input
+                                  type="number"
+                                  min="0"
+                                  value={lateBillingForm.kitPrice}
+                                  onChange={(e) =>
+                                    setLateBillingForm({
+                                      ...lateBillingForm,
+                                      kitPrice: e.target.value
+                                    })
+                                  }
+                                  className="w-24 p-1.5 border rounded text-xs font-bold bg-white"
+                                />
+                              </div>
+
                               <div>
                                 <label className="block text-[10px] font-bold text-amber-900">
                                   DISCOUNT (₹)
@@ -607,7 +656,7 @@ export function PastRecordsTab({
                                   onClick={() => saveLateBillingAndDiscount(b)}
                                   className="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded text-xs font-bold shadow-sm"
                                 >
-                                  Save Discount &amp; Sync Ledger
+                                  Save &amp; Sync Ledger
                                 </button>
                                 <button
                                   type="button"
