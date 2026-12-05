@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo } from "react";
 import { collection, addDoc, updateDoc, doc } from "firebase/firestore";
 import { db } from "../firebase";
 
@@ -40,11 +40,9 @@ export function WalkInTab({
   const [selectedTests, setSelectedTests] = useState([]);
   const [payment, setPayment] = useState({
     discount: 0,
-    kitPrice: 0,
     cash: 0,
     upi: 0
   });
-  const [kitManuallyEdited, setKitManuallyEdited] = useState(false);
   const [activeGroupId, setActiveGroupId] = useState(null);
   const [staffSearch, setStaffSearch] = useState("");
   const [pkgGroupPinned, setPkgGroupPinned] = useState(true);
@@ -157,18 +155,6 @@ export function WalkInTab({
     (sum, t) => sum + Number(t.discountedPrice || t.price || 0),
     0
   );
-  const catalogKitSum = selectedTests.reduce(
-    (sum, t) => sum + Number(t.kitPrice || 0),
-    0
-  );
-
-  useEffect(() => {
-    if (!kitManuallyEdited) {
-      setPayment((prev) => ({ ...prev, kitPrice: catalogKitSum }));
-    }
-  }, [catalogKitSum, kitManuallyEdited]);
-
-  const effectiveKitPrice = Math.max(0, Number(payment.kitPrice || 0));
   const discountAmount = Math.min(
     subtotal,
     Math.max(0, Number(payment.discount || 0))
@@ -215,7 +201,6 @@ export function WalkInTab({
       tests: flatTests,
       cartItems: selectedTests,
       subtotal: subtotal,
-      kitPrice: effectiveKitPrice,
       discount: discountAmount,
       discountedTotal: grandTotal,
       total: grandTotal,
@@ -228,7 +213,10 @@ export function WalkInTab({
       timeSlot: "Walk-in",
       history: [
         {
-          action: `Registered Walk-in (Original: ₹${subtotal}, Kit: ₹${effectiveKitPrice}, Discount: ₹${discountAmount}, Net Total: ₹${grandTotal})`,
+          action:
+            discountAmount > 0
+              ? `Registered Walk-in (Subtotal: ₹${subtotal}, Discount: ₹${discountAmount}, Net Total: ₹${grandTotal})`
+              : `Registered Walk-in (Total: ₹${grandTotal})`,
           by: userEmail,
           time: new Date().toISOString()
         }
@@ -238,8 +226,7 @@ export function WalkInTab({
 
     setPatient({ name: "", phone: "", age: "", gender: "Male", doctorId: "" });
     setSelectedTests([]);
-    setPayment({ discount: 0, kitPrice: 0, cash: 0, upi: 0 });
-    setKitManuallyEdited(false);
+    setPayment({ discount: 0, cash: 0, upi: 0 });
     fetchData();
     alert(`Registration Success. Clinical ID: ${clinicalId}`);
   };
@@ -344,11 +331,6 @@ export function WalkInTab({
                       </div>
                       <div className="text-xs text-slate-500">
                         ₹{t.discountedPrice || t.price || 0}
-                        {Number(t.kitPrice || 0) > 0 && (
-                          <span className="ml-2 text-amber-700 font-semibold">
-                            (Kit: ₹{t.kitPrice})
-                          </span>
-                        )}
                       </div>
                     </div>
                     {isSelected ? (
@@ -470,11 +452,6 @@ export function WalkInTab({
                               </div>
                               <div className="text-[11px] font-bold text-emerald-700 mt-0.5">
                                 ₹{item.discountedPrice || item.price || 0}
-                                {Number(item.kitPrice || 0) > 0 && (
-                                  <span className="ml-1.5 text-[10px] font-semibold text-amber-700">
-                                    (Kit: ₹{item.kitPrice})
-                                  </span>
-                                )}
                               </div>
                             </div>
                             {isSelected ? (
@@ -558,54 +535,34 @@ export function WalkInTab({
 
         <div className="space-y-3 mb-5 border-b pb-4">
           <div className="flex justify-between text-sm font-semibold text-slate-600">
-            <span>Original Cost (Subtotal):</span>
+            <span>Subtotal:</span>
             <span>₹{subtotal}</span>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div className="bg-white p-2.5 rounded-lg border border-slate-300">
-              <label className="text-[11px] font-extrabold text-slate-800 block">
-                🧪 KIT PRICE (₹)
+          <div className="flex items-center justify-between gap-4 bg-white p-2.5 rounded-lg border border-amber-300">
+            <div>
+              <label className="text-xs font-extrabold text-amber-900 block">
+                DISCOUNT AMOUNT (₹)
               </label>
-              <span className="text-[10px] text-slate-500 block mb-1">
-                Deducted in Doctor Ledger
-              </span>
-              <input
-                type="number"
-                min="0"
-                value={payment.kitPrice}
-                onChange={(e) => {
-                  setKitManuallyEdited(true);
-                  setPayment({ ...payment, kitPrice: e.target.value });
-                }}
-                className="w-full p-1.5 border rounded text-right font-extrabold text-slate-900 outline-none focus:border-slate-600"
-                placeholder="0"
-              />
-            </div>
-
-            <div className="bg-white p-2.5 rounded-lg border border-amber-300">
-              <label className="text-[11px] font-extrabold text-amber-900 block">
-                🏷️ DISCOUNT (₹)
-              </label>
-              <span className="text-[10px] text-slate-500 block mb-1">
+              <span className="text-[10px] text-slate-500">
                 Deducted from patient bill
               </span>
-              <input
-                type="number"
-                min="0"
-                max={subtotal}
-                value={payment.discount}
-                onChange={(e) =>
-                  setPayment({ ...payment, discount: e.target.value })
-                }
-                className="w-full p-1.5 border rounded text-right font-extrabold text-amber-900 outline-none focus:border-amber-500"
-                placeholder="0"
-              />
             </div>
+            <input
+              type="number"
+              min="0"
+              max={subtotal}
+              value={payment.discount}
+              onChange={(e) =>
+                setPayment({ ...payment, discount: e.target.value })
+              }
+              className="w-28 p-2 border rounded text-right font-extrabold text-amber-900 outline-none focus:border-amber-500"
+              placeholder="0"
+            />
           </div>
 
           <div className="flex justify-between font-extrabold text-xl text-slate-900 pt-1">
-            <span>Patient Net Payable:</span>
+            <span>Discounted Total:</span>
             <span className="text-emerald-700">₹{grandTotal}</span>
           </div>
         </div>
