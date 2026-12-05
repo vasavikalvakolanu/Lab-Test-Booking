@@ -101,6 +101,35 @@ const STANDARD_CLINICAL_RANGES = {
   "c-reactive protein (crp)": { refRange: "< 6.0", unit: "mg/L" }
 };
 
+export const formatReportDateTime = (record) => {
+  const datePart = (record && record.date) || new Date().toISOString().slice(0, 10);
+  const rawTimestamp =
+    (record &&
+      (record.reportGeneratedAt ||
+        record.completedAt ||
+        record.createdAt ||
+        (Array.isArray(record.history) && record.history.length > 0
+          ? record.history[record.history.length - 1].time
+          : null))) ||
+    new Date().toISOString();
+
+  const dt = new Date(rawTimestamp);
+  if (isNaN(dt.getTime())) {
+    return `${datePart}, ${new Date().toLocaleTimeString("en-IN", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true
+    })}`;
+  }
+
+  const timePart = dt.toLocaleTimeString("en-IN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true
+  });
+  return `${datePart}, ${timePart}`;
+};
+
 export const resolveTestRefAndUnit = (testObj, catalogMatch = null) => {
   if (!testObj) return { refRange: "-", unit: "" };
 
@@ -509,6 +538,7 @@ export const buildCatalogMaps = (categories, packages) => {
           ...t,
           id: t.id ? String(t.id) : t.name.trim(),
           kitPrice: Number(t.kitPrice || 0),
+          deductKitPrice: t.deductKitPrice !== false,
           refRange: resolved.refRange,
           unit: resolved.unit,
           category: groupTitle,
@@ -540,6 +570,7 @@ export const buildCatalogMaps = (categories, packages) => {
   const formattedPackages = (packages || []).map((p) => ({
     ...p,
     kitPrice: Number(p.kitPrice || 0),
+    deductKitPrice: p.deductKitPrice !== false,
     isPinned: Boolean(p.isPinned),
     isPackage: true
   }));
@@ -679,13 +710,17 @@ const buildReportPdfDocument = (
 
   docPdf.text(
     `Clinical ID : ${patient.clinicalId || "N/A"}`,
-    120,
+    115,
     startY + 0.5
   );
-  docPdf.text(`Report Date : ${patient.date || "N/A"}`, 120, startY + 6);
+  docPdf.text(
+    `Date & Time : ${formatReportDateTime(patient)}`,
+    115,
+    startY + 6
+  );
   docPdf.text(
     `Ref. By Dr. : ${patient.doctorName || "Self Walk-in"}`,
-    120,
+    115,
     startY + 11.5
   );
 
@@ -807,13 +842,17 @@ const buildBillPdfDocument = (booking) => {
 
   docPdf.text(
     `Receipt / ID : ${booking.clinicalId || booking.bookingRef || "N/A"}`,
-    120,
+    115,
     50
   );
-  docPdf.text(`Date         : ${booking.date || "N/A"}`, 120, 55.5);
+  docPdf.text(
+    `Date & Time  : ${formatReportDateTime(booking)}`,
+    115,
+    55.5
+  );
   docPdf.text(
     `Collection   : ${booking.collectionType === "home" ? "Home Visit" : "Lab Visit"}`,
-    120,
+    115,
     61
   );
 
