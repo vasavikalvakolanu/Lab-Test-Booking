@@ -16,29 +16,26 @@ const getBookingFinancials = (b) => {
     (sum, t) => sum + Number(t.discountedPrice || t.price || 0),
     0
   );
-  const catalogKitSum = items.reduce(
-    (sum, t) => sum + Number(t.kitPrice || 0),
-    0
-  );
+
+  // Only deduct kitPrice for items where deductKitPrice is enabled
+  const deductibleKitPrice = items.reduce((sum, t) => {
+    const shouldDeduct = t.deductKitPrice !== false;
+    return sum + (shouldDeduct ? Number(t.kitPrice || 0) : 0);
+  }, 0);
 
   const originalCost = Number(b.subtotal || itemsSum || b.total || 0);
   const discountAmt = Number(b.discount || 0);
   const deliveryFee = Number(b.deliveryFee || 0);
   const discountedPrice = Math.max(0, originalCost - discountAmt);
 
-  const kitPrice =
-    b.kitPrice !== undefined && b.kitPrice !== null
-      ? Number(b.kitPrice)
-      : catalogKitSum;
-
-  const commissionableCost = Math.max(0, originalCost - kitPrice);
+  const commissionableCost = Math.max(0, originalCost - deductibleKitPrice);
 
   return {
     originalCost,
     discountAmt,
     deliveryFee,
     discountedPrice,
-    kitPrice,
+    kitPrice: deductibleKitPrice,
     commissionableCost
   };
 };
@@ -69,10 +66,7 @@ export function ReferralsTab({
   const [expandedDocId, setExpandedDocId] = useState(null);
 
   const [editingCaseId, setEditingCaseId] = useState(null);
-  const [caseEditForm, setCaseEditForm] = useState({
-    discount: 0,
-    kitPrice: 0
-  });
+  const [caseDiscountInput, setCaseDiscountInput] = useState(0);
 
   const handleAddDoctor = async (e) => {
     e.preventDefault();
@@ -117,13 +111,12 @@ export function ReferralsTab({
     fetchData();
   };
 
-  const handleSavePatientCaseAdjustments = async (booking) => {
+  const handleSavePatientDiscount = async (booking) => {
     const { originalCost, deliveryFee } = getBookingFinancials(booking);
     const newDiscount = Math.min(
       originalCost,
-      Math.max(0, Number(caseEditForm.discount || 0))
+      Math.max(0, Number(caseDiscountInput || 0))
     );
-    const newKitPrice = Math.max(0, Number(caseEditForm.kitPrice || 0));
     const discountedPrice = Math.max(0, originalCost - newDiscount);
     const newTotal = discountedPrice + deliveryFee;
     const totalPaid =
@@ -133,15 +126,11 @@ export function ReferralsTab({
     await updateDoc(doc(db, "bookings", booking.id), {
       subtotal: originalCost,
       discount: newDiscount,
-      kitPrice: newKitPrice,
       discountedTotal: discountedPrice,
       total: newTotal,
       balanceDue: newBalanceDue,
       history: arrayUnion({
-        action: `Updated via Doctor Ledger (Original: ₹${originalCost}, Kit: ₹${newKitPrice}, Discount: ₹${newDiscount}, Comm. Base: ₹${Math.max(
-          0,
-          originalCost - newKitPrice
-        )})`,
+        action: `Discount updated to ₹${newDiscount} (Net Bill: ₹${discountedPrice}) via Doctor Ledger`,
         by: "Admin",
         time: new Date().toISOString()
       })
@@ -248,7 +237,7 @@ export function ReferralsTab({
             </h3>
             <p className="text-xs text-slate-500">
               Effective Commission:{" "}
-              <b>((Original Cost &minus; Kit Price) &times; Commission %)</b>
+              <b>((Original Cost &minus; Deductible Kit Price) &times; Commission %)</b>
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -427,7 +416,7 @@ export function ReferralsTab({
                                 Orig: <b>₹{totalOriginal}</b>
                               </span>
                               <span className="text-slate-600 block">
-                                Kit: <b>₹{totalKit}</b>
+                                Kit Deducted: <b>₹{totalKit}</b>
                               </span>
                               {totalDiscount > 0 && (
                                 <span className="text-amber-700 font-bold block">
@@ -493,10 +482,6 @@ export function ReferralsTab({
                                 Referred Patients by {r.doctorName} (
                                 {docCases.length})
                               </h4>
-                              <span className="text-[11px] text-slate-500">
-                                Click <b>Edit</b> to update Kit Price or
-                                Discount on any patient
-                              </span>
                             </div>
 
                             {docCases.length === 0 ? (
@@ -546,71 +531,47 @@ export function ReferralsTab({
 
                                       <div className="flex flex-wrap items-center gap-4">
                                         {editingCaseId === c.id ? (
-                                          <div className="flex flex-wrap items-center gap-2 bg-amber-50 p-2 rounded border border-amber-300">
-                                            <div>
-                                              <span className="text-[10px] font-bold text-slate-700 block">
-                                                Kit (₹)
-                                              </span>
-                                              <input
-                                                type="number"
-                                                min="0"
-                                                value={caseEditForm.kitPrice}
-                                                onChange={(e) =>
-                                                  setCaseEditForm({
-                                                    ...caseEditForm,
-                                                    kitPrice: e.target.value
-                                                  })
-                                                }
-                                                className="w-20 p-1 border rounded text-xs font-bold text-right bg-white"
-                                              />
-                                            </div>
-                                            <div>
-                                              <span className="text-[10px] font-bold text-amber-900 block">
-                                                Discount (₹)
-                                              </span>
-                                              <input
-                                                type="number"
-                                                min="0"
-                                                max={originalCost}
-                                                value={caseEditForm.discount}
-                                                onChange={(e) =>
-                                                  setCaseEditForm({
-                                                    ...caseEditForm,
-                                                    discount: e.target.value
-                                                  })
-                                                }
-                                                className="w-20 p-1 border rounded text-xs font-bold text-right bg-white"
-                                              />
-                                            </div>
-                                            <div className="flex gap-1 pt-3">
-                                              <button
-                                                type="button"
-                                                onClick={() =>
-                                                  handleSavePatientCaseAdjustments(
-                                                    c
-                                                  )
-                                                }
-                                                className="bg-emerald-600 text-white px-2.5 py-1 rounded text-[11px] font-bold"
-                                              >
-                                                Save
-                                              </button>
-                                              <button
-                                                type="button"
-                                                onClick={() =>
-                                                  setEditingCaseId(null)
-                                                }
-                                                className="bg-slate-200 text-slate-700 px-2 py-1 rounded text-[11px] font-bold"
-                                              >
-                                                ✕
-                                              </button>
-                                            </div>
+                                          <div className="flex items-center gap-1.5 bg-amber-50 p-1.5 rounded border border-amber-300">
+                                            <span className="text-[11px] font-bold text-amber-900">
+                                              Discount (₹):
+                                            </span>
+                                            <input
+                                              type="number"
+                                              min="0"
+                                              max={originalCost}
+                                              value={caseDiscountInput}
+                                              onChange={(e) =>
+                                                setCaseDiscountInput(
+                                                  e.target.value
+                                                )
+                                              }
+                                              className="w-20 p-1 border rounded text-xs font-bold text-right bg-white"
+                                            />
+                                            <button
+                                              type="button"
+                                              onClick={() =>
+                                                handleSavePatientDiscount(c)
+                                              }
+                                              className="bg-emerald-600 text-white px-2.5 py-1 rounded text-[11px] font-bold"
+                                            >
+                                              Save
+                                            </button>
+                                            <button
+                                              type="button"
+                                              onClick={() =>
+                                                setEditingCaseId(null)
+                                              }
+                                              className="bg-slate-200 text-slate-700 px-2 py-1 rounded text-[11px] font-bold"
+                                            >
+                                              ✕
+                                            </button>
                                           </div>
                                         ) : (
                                           <>
                                             <div className="text-right">
                                               <span className="text-slate-500 block">
                                                 Orig: <b>₹{originalCost}</b> |
-                                                Kit: <b>₹{kitPrice}</b>
+                                                Kit Deducted: <b>₹{kitPrice}</b>
                                                 {discountAmt > 0 && (
                                                   <span className="text-amber-700 font-bold ml-1.5">
                                                     | Disc: &minus;₹
@@ -639,14 +600,13 @@ export function ReferralsTab({
                                               type="button"
                                               onClick={() => {
                                                 setEditingCaseId(c.id);
-                                                setCaseEditForm({
-                                                  discount: discountAmt,
-                                                  kitPrice: kitPrice
-                                                });
+                                                setCaseDiscountInput(
+                                                  discountAmt
+                                                );
                                               }}
                                               className="px-2.5 py-1 rounded border bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100 font-bold text-[11px]"
                                             >
-                                              Edit
+                                              Edit Discount
                                             </button>
                                           </>
                                         )}
