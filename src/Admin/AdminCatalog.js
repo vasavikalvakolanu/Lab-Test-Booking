@@ -32,40 +32,40 @@ const COMMON_CLINICAL_GROUPS = [
     name: "Hematology & CBC Tests",
     isPinned: true,
     tests: [
-      { id: "hem_1", name: "Haemoglobin (Hb)", price: 80, discountedPrice: 80, kitPrice: 15, refRange: "13.0 - 17.0", unit: "g/dL", isPinned: true, isPackage: false },
-      { id: "hem_2", name: "Platelet Count", price: 100, discountedPrice: 100, kitPrice: 20, refRange: "1.5 - 4.5", unit: "Lakhs/cumm", isPinned: true, isPackage: false },
-      { id: "hem_3", name: "Total WBC Count", price: 80, discountedPrice: 80, kitPrice: 15, refRange: "4000 - 11000", unit: "/cumm", isPinned: false, isPackage: false },
-      { id: "hem_4", name: "Total RBC Count", price: 80, discountedPrice: 80, kitPrice: 15, refRange: "4.5 - 5.5", unit: "mill/cumm", isPinned: false, isPackage: false },
-      { id: "hem_5", name: "ESR (Erythrocyte Sedimentation Rate)", price: 100, discountedPrice: 100, kitPrice: 15, refRange: "0 - 20", unit: "mm/hr", isPinned: false, isPackage: false }
+      { id: "hem_1", name: "Haemoglobin (Hb)", price: 80, discountedPrice: 80, kitPrice: 15, deductKitPrice: true, refRange: "13.0 - 17.0", unit: "g/dL", isPinned: true, isPackage: false },
+      { id: "hem_2", name: "Platelet Count", price: 100, discountedPrice: 100, kitPrice: 20, deductKitPrice: true, refRange: "1.5 - 4.5", unit: "Lakhs/cumm", isPinned: true, isPackage: false },
+      { id: "hem_3", name: "Total WBC Count", price: 80, discountedPrice: 80, kitPrice: 15, deductKitPrice: true, refRange: "4000 - 11000", unit: "/cumm", isPinned: false, isPackage: false },
+      { id: "hem_4", name: "Total RBC Count", price: 80, discountedPrice: 80, kitPrice: 15, deductKitPrice: true, refRange: "4.5 - 5.5", unit: "mill/cumm", isPinned: false, isPackage: false },
+      { id: "hem_5", name: "ESR (Erythrocyte Sedimentation Rate)", price: 100, discountedPrice: 100, kitPrice: 15, deductKitPrice: true, refRange: "0 - 20", unit: "mm/hr", isPinned: false, isPackage: false }
     ]
   },
   {
     name: "Diabetes & Sugar Tests",
     isPinned: true,
     tests: [
-      { id: "dia_1", name: "Fasting Blood Sugar (FBS)", price: 60, discountedPrice: 60, kitPrice: 10, refRange: "70 - 100", unit: "mg/dL", isPinned: true, isPackage: false },
-      { id: "dia_2", name: "Post Prandial Blood Sugar (PPBS)", price: 60, discountedPrice: 60, kitPrice: 10, refRange: "70 - 140", unit: "mg/dL", isPinned: true, isPackage: false },
-      { id: "dia_3", name: "Random Blood Sugar (RBS)", price: 60, discountedPrice: 60, kitPrice: 10, refRange: "70 - 140", unit: "mg/dL", isPinned: true, isPackage: false },
-      { id: "dia_4", name: "HbA1c (Glycosylated Haemoglobin)", price: 400, discountedPrice: 400, kitPrice: 120, refRange: "4.0 - 5.6", unit: "%", isPinned: true, isPackage: false }
+      { id: "dia_1", name: "Fasting Blood Sugar (FBS)", price: 60, discountedPrice: 60, kitPrice: 10, deductKitPrice: true, refRange: "70 - 100", unit: "mg/dL", isPinned: true, isPackage: false },
+      { id: "dia_2", name: "Post Prandial Blood Sugar (PPBS)", price: 60, discountedPrice: 60, kitPrice: 10, deductKitPrice: true, refRange: "70 - 140", unit: "mg/dL", isPinned: true, isPackage: false },
+      { id: "dia_3", name: "Random Blood Sugar (RBS)", price: 60, discountedPrice: 60, kitPrice: 10, deductKitPrice: true, refRange: "70 - 140", unit: "mg/dL", isPinned: true, isPackage: false },
+      { id: "dia_4", name: "HbA1c (Glycosylated Haemoglobin)", price: 400, discountedPrice: 400, kitPrice: 120, deductKitPrice: true, refRange: "4.0 - 5.6", unit: "%", isPinned: true, isPackage: false }
     ]
   },
   {
     name: "Lipid / Cholesterol Tests",
     isPinned: false,
     tests: [
-      { id: "lip_1", name: "Total Cholesterol", price: 150, discountedPrice: 150, kitPrice: 30, refRange: "< 200", unit: "mg/dL", isPinned: true, isPackage: false },
-      { id: "lip_2", name: "Triglycerides", price: 150, discountedPrice: 150, kitPrice: 30, refRange: "< 150", unit: "mg/dL", isPinned: false, isPackage: false },
-      { id: "lip_3", name: "HDL Cholesterol", price: 150, discountedPrice: 150, kitPrice: 35, refRange: "> 40", unit: "mg/dL", isPinned: false, isPackage: false },
-      { id: "lip_4", name: "LDL Cholesterol", price: 150, discountedPrice: 150, kitPrice: 35, refRange: "< 100", unit: "mg/dL", isPinned: false, isPackage: false }
+      { id: "lip_1", name: "Total Cholesterol", price: 150, discountedPrice: 150, kitPrice: 30, deductKitPrice: true, refRange: "< 200", unit: "mg/dL", isPinned: true, isPackage: false },
+      { id: "lip_2", name: "Triglycerides", price: 150, discountedPrice: 150, kitPrice: 30, deductKitPrice: true, refRange: "< 150", unit: "mg/dL", isPinned: false, isPackage: false },
+      { id: "lip_3", name: "HDL Cholesterol", price: 150, discountedPrice: 150, kitPrice: 35, deductKitPrice: true, refRange: "> 40", unit: "mg/dL", isPinned: false, isPackage: false },
+      { id: "lip_4", name: "LDL Cholesterol", price: 150, discountedPrice: 150, kitPrice: 35, deductKitPrice: true, refRange: "< 100", unit: "mg/dL", isPinned: false, isPackage: false }
     ]
   },
   {
     name: "Urine & Stool Analysis Tests",
     isPinned: false,
     tests: [
-      { id: "uri_1", name: "Urine Sugar Random", price: 60, discountedPrice: 60, kitPrice: 10, refRange: "Nil", unit: "", isPinned: true, isPackage: false },
-      { id: "uri_2", name: "Urine Albumin", price: 60, discountedPrice: 60, kitPrice: 10, refRange: "Nil", unit: "", isPinned: false, isPackage: false },
-      { id: "uri_3", name: "Urine Routine & Microscopy", price: 120, discountedPrice: 120, kitPrice: 20, refRange: "Normal", unit: "", isPinned: true, isPackage: false }
+      { id: "uri_1", name: "Urine Sugar Random", price: 60, discountedPrice: 60, kitPrice: 10, deductKitPrice: true, refRange: "Nil", unit: "", isPinned: true, isPackage: false },
+      { id: "uri_2", name: "Urine Albumin", price: 60, discountedPrice: 60, kitPrice: 10, deductKitPrice: true, refRange: "Nil", unit: "", isPinned: false, isPackage: false },
+      { id: "uri_3", name: "Urine Routine & Microscopy", price: 120, discountedPrice: 120, kitPrice: 20, deductKitPrice: true, refRange: "Normal", unit: "", isPinned: true, isPackage: false }
     ]
   }
 ];
@@ -79,6 +79,7 @@ export function CatalogTab({ categories, fetchData }) {
     name: "",
     price: "",
     kitPrice: "",
+    deductKitPrice: true,
     refRange: "",
     unit: "",
     isPinned: false
@@ -92,6 +93,7 @@ export function CatalogTab({ categories, fetchData }) {
     name: "",
     price: "",
     kitPrice: "",
+    deductKitPrice: true,
     refRange: "",
     unit: ""
   });
@@ -208,6 +210,7 @@ export function CatalogTab({ categories, fetchData }) {
       price: Number(testForm.price),
       discountedPrice: Number(testForm.price),
       kitPrice: Number(testForm.kitPrice || 0),
+      deductKitPrice: Boolean(testForm.deductKitPrice),
       refRange: testForm.refRange.trim() || "-",
       unit: testForm.unit.trim() || "",
       isPinned: Boolean(testForm.isPinned),
@@ -224,6 +227,7 @@ export function CatalogTab({ categories, fetchData }) {
       name: "",
       price: "",
       kitPrice: "",
+      deductKitPrice: true,
       refRange: "",
       unit: "",
       isPinned: false
@@ -234,6 +238,18 @@ export function CatalogTab({ categories, fetchData }) {
   const toggleTestPin = async (group, testIndex) => {
     const updatedTests = (group.tests || []).map((t, idx) =>
       idx === testIndex ? { ...t, isPinned: !t.isPinned } : t
+    );
+    await updateDoc(doc(db, "testCategories", group.id), {
+      tests: updatedTests
+    });
+    fetchData();
+  };
+
+  const toggleTestKitDeduct = async (group, testIndex) => {
+    const updatedTests = (group.tests || []).map((t, idx) =>
+      idx === testIndex
+        ? { ...t, deductKitPrice: t.deductKitPrice === false }
+        : t
     );
     await updateDoc(doc(db, "testCategories", group.id), {
       tests: updatedTests
@@ -253,6 +269,7 @@ export function CatalogTab({ categories, fetchData }) {
             price: Number(editingTestData.price),
             discountedPrice: Number(editingTestData.price),
             kitPrice: Number(editingTestData.kitPrice || 0),
+            deductKitPrice: Boolean(editingTestData.deductKitPrice),
             refRange: editingTestData.refRange.trim() || "-",
             unit: editingTestData.unit.trim() || ""
           }
@@ -467,8 +484,8 @@ export function CatalogTab({ categories, fetchData }) {
                 </span>
               </h3>
               <p className="text-xs text-slate-500 mb-4">
-                Set the standalone Test Price and optional Kit Price (deducted
-                when calculating Doctor Commission).
+                Set the standalone Test Price, Kit Price, and choose whether to
+                deduct Kit Price from Doctor Commission (hidden from Staff Desk).
               </p>
 
               <form
@@ -524,17 +541,35 @@ export function CatalogTab({ categories, fetchData }) {
                   className="sm:col-span-2 p-2.5 border rounded-lg text-sm outline-none focus:border-slate-800"
                 />
 
-                <div className="sm:col-span-4 flex items-center justify-between pt-2">
-                  <label className="flex items-center gap-2 text-xs font-bold text-slate-600 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={testForm.isPinned}
-                      onChange={(e) =>
-                        setTestForm({ ...testForm, isPinned: e.target.checked })
-                      }
-                    />
-                    📌 Pin this test to top of group &amp; search results
-                  </label>
+                <div className="sm:col-span-4 flex flex-wrap items-center justify-between gap-3 pt-2">
+                  <div className="flex flex-wrap items-center gap-4">
+                    <label className="flex items-center gap-2 text-xs font-bold text-slate-600 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={testForm.isPinned}
+                        onChange={(e) =>
+                          setTestForm({
+                            ...testForm,
+                            isPinned: e.target.checked
+                          })
+                        }
+                      />
+                      📌 Pin to top
+                    </label>
+                    <label className="flex items-center gap-2 text-xs font-bold text-amber-900 cursor-pointer bg-amber-50 px-2.5 py-1 rounded border border-amber-200">
+                      <input
+                        type="checkbox"
+                        checked={testForm.deductKitPrice}
+                        onChange={(e) =>
+                          setTestForm({
+                            ...testForm,
+                            deductKitPrice: e.target.checked
+                          })
+                        }
+                      />
+                      🧪 Deduct Kit Price from Doctor Commission
+                    </label>
+                  </div>
                   <button
                     type="submit"
                     className="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-lg text-xs font-bold transition shadow-sm"
@@ -573,161 +608,194 @@ export function CatalogTab({ categories, fetchData }) {
                       </td>
                     </tr>
                   ) : (
-                    (activeGroup.tests || []).map((t, idx) => (
-                      <tr key={idx} className="hover:bg-slate-50">
-                        {editingTestIdx === idx ? (
-                          <td colSpan="4" className="p-3 bg-emerald-50/50">
-                            <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 mb-2">
-                              <input
-                                type="text"
-                                value={editingTestData.name}
-                                onChange={(e) =>
-                                  setEditingTestData({
-                                    ...editingTestData,
-                                    name: e.target.value
-                                  })
-                                }
-                                className="sm:col-span-2 p-1.5 border rounded text-xs font-bold"
-                                placeholder="Test Name"
-                              />
-                              <input
-                                type="number"
-                                value={editingTestData.price}
-                                onChange={(e) =>
-                                  setEditingTestData({
-                                    ...editingTestData,
-                                    price: e.target.value
-                                  })
-                                }
-                                className="p-1.5 border rounded text-xs"
-                                placeholder="Test Price (₹)"
-                              />
-                              <input
-                                type="number"
-                                min="0"
-                                value={editingTestData.kitPrice}
-                                onChange={(e) =>
-                                  setEditingTestData({
-                                    ...editingTestData,
-                                    kitPrice: e.target.value
-                                  })
-                                }
-                                className="p-1.5 border border-amber-300 bg-amber-50/50 rounded text-xs"
-                                placeholder="Kit Price (₹)"
-                              />
-                            </div>
-                            <div className="flex flex-wrap justify-between items-center gap-2">
-                              <div className="flex gap-2">
+                    (activeGroup.tests || []).map((t, idx) => {
+                      const isDeducting = t.deductKitPrice !== false;
+                      return (
+                        <tr key={idx} className="hover:bg-slate-50">
+                          {editingTestIdx === idx ? (
+                            <td colSpan="4" className="p-3 bg-emerald-50/50">
+                              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 mb-2">
                                 <input
                                   type="text"
-                                  value={editingTestData.refRange}
+                                  value={editingTestData.name}
                                   onChange={(e) =>
                                     setEditingTestData({
                                       ...editingTestData,
-                                      refRange: e.target.value
+                                      name: e.target.value
                                     })
                                   }
-                                  className="p-1.5 border rounded text-xs w-40"
-                                  placeholder="Ref Range"
+                                  className="sm:col-span-2 p-1.5 border rounded text-xs font-bold"
+                                  placeholder="Test Name"
                                 />
                                 <input
-                                  type="text"
-                                  value={editingTestData.unit}
+                                  type="number"
+                                  value={editingTestData.price}
                                   onChange={(e) =>
                                     setEditingTestData({
                                       ...editingTestData,
-                                      unit: e.target.value
+                                      price: e.target.value
                                     })
                                   }
-                                  className="p-1.5 border rounded text-xs w-28"
-                                  placeholder="Unit (mg/dL)"
+                                  className="p-1.5 border rounded text-xs"
+                                  placeholder="Test Price (₹)"
+                                />
+                                <input
+                                  type="number"
+                                  min="0"
+                                  value={editingTestData.kitPrice}
+                                  onChange={(e) =>
+                                    setEditingTestData({
+                                      ...editingTestData,
+                                      kitPrice: e.target.value
+                                    })
+                                  }
+                                  className="p-1.5 border border-amber-300 bg-amber-50/50 rounded text-xs"
+                                  placeholder="Kit Price (₹)"
                                 />
                               </div>
-                              <div className="space-x-2">
+                              <div className="flex flex-wrap justify-between items-center gap-2">
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <input
+                                    type="text"
+                                    value={editingTestData.refRange}
+                                    onChange={(e) =>
+                                      setEditingTestData({
+                                        ...editingTestData,
+                                        refRange: e.target.value
+                                      })
+                                    }
+                                    className="p-1.5 border rounded text-xs w-36"
+                                    placeholder="Ref Range"
+                                  />
+                                  <input
+                                    type="text"
+                                    value={editingTestData.unit}
+                                    onChange={(e) =>
+                                      setEditingTestData({
+                                        ...editingTestData,
+                                        unit: e.target.value
+                                      })
+                                    }
+                                    className="p-1.5 border rounded text-xs w-24"
+                                    placeholder="Unit"
+                                  />
+                                  <label className="flex items-center gap-1.5 text-xs font-bold text-amber-900 cursor-pointer">
+                                    <input
+                                      type="checkbox"
+                                      checked={Boolean(
+                                        editingTestData.deductKitPrice
+                                      )}
+                                      onChange={(e) =>
+                                        setEditingTestData({
+                                          ...editingTestData,
+                                          deductKitPrice: e.target.checked
+                                        })
+                                      }
+                                    />
+                                    Deduct Kit
+                                  </label>
+                                </div>
+                                <div className="space-x-2">
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      saveEditedTest(activeGroup, idx)
+                                    }
+                                    className="bg-emerald-600 text-white px-3 py-1 rounded text-xs font-bold"
+                                  >
+                                    Save
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => setEditingTestIdx(null)}
+                                    className="bg-slate-200 text-slate-700 px-3 py-1 rounded text-xs font-bold"
+                                  >
+                                    Cancel
+                                  </button>
+                                </div>
+                              </div>
+                            </td>
+                          ) : (
+                            <>
+                              <td className="p-3 font-bold text-slate-800">
+                                {t.name}
+                                {t.isPinned && (
+                                  <span className="ml-2 bg-amber-100 text-amber-800 border border-amber-300 text-[10px] px-1.5 py-0.5 rounded font-extrabold">
+                                    📌 PINNED
+                                  </span>
+                                )}
+                              </td>
+                              <td className="p-3 text-xs font-mono text-slate-600">
+                                {t.refRange || "-"} {t.unit || ""}
+                              </td>
+                              <td className="p-3">
+                                <span className="font-bold text-emerald-700 block">
+                                  ₹{t.discountedPrice || t.price || 0}
+                                </span>
+                                {Number(t.kitPrice || 0) > 0 && (
+                                  <button
+                                    type="button"
+                                    title="Click to toggle kit price deduction"
+                                    onClick={() =>
+                                      toggleTestKitDeduct(activeGroup, idx)
+                                    }
+                                    className={`mt-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded border ${
+                                      isDeducting
+                                        ? "bg-amber-50 text-amber-800 border-amber-300"
+                                        : "bg-slate-100 text-slate-400 border-slate-200 line-through"
+                                    }`}
+                                  >
+                                    Kit: ₹{t.kitPrice}{" "}
+                                    {isDeducting ? "(Deducted)" : "(Ignored)"}
+                                  </button>
+                                )}
+                              </td>
+                              <td className="p-3 text-right space-x-1">
                                 <button
                                   type="button"
                                   onClick={() =>
-                                    saveEditedTest(activeGroup, idx)
+                                    toggleTestPin(activeGroup, idx)
                                   }
-                                  className="bg-emerald-600 text-white px-3 py-1 rounded text-xs font-bold"
+                                  className={`px-2 py-1 rounded text-xs font-bold border transition ${
+                                    t.isPinned
+                                      ? "bg-amber-500 text-white border-amber-600"
+                                      : "bg-white text-slate-600 hover:bg-slate-100"
+                                  }`}
                                 >
-                                  Save
+                                  📌
                                 </button>
                                 <button
                                   type="button"
-                                  onClick={() => setEditingTestIdx(null)}
-                                  className="bg-slate-200 text-slate-700 px-3 py-1 rounded text-xs font-bold"
+                                  onClick={() => {
+                                    setEditingTestIdx(idx);
+                                    setEditingTestData({
+                                      name: t.name || "",
+                                      price: t.discountedPrice || t.price || "",
+                                      kitPrice: t.kitPrice || 0,
+                                      deductKitPrice: t.deductKitPrice !== false,
+                                      refRange: t.refRange || "",
+                                      unit: t.unit || ""
+                                    });
+                                  }}
+                                  className="px-2 py-1 rounded text-xs font-bold border bg-white text-slate-600 hover:bg-slate-100"
                                 >
-                                  Cancel
+                                  Edit
                                 </button>
-                              </div>
-                            </div>
-                          </td>
-                        ) : (
-                          <>
-                            <td className="p-3 font-bold text-slate-800">
-                              {t.name}
-                              {t.isPinned && (
-                                <span className="ml-2 bg-amber-100 text-amber-800 border border-amber-300 text-[10px] px-1.5 py-0.5 rounded font-extrabold">
-                                  📌 PINNED
-                                </span>
-                              )}
-                            </td>
-                            <td className="p-3 text-xs font-mono text-slate-600">
-                              {t.refRange || "-"} {t.unit || ""}
-                            </td>
-                            <td className="p-3">
-                              <span className="font-bold text-emerald-700 block">
-                                ₹{t.discountedPrice || t.price || 0}
-                              </span>
-                              {Number(t.kitPrice || 0) > 0 && (
-                                <span className="text-[11px] font-semibold text-amber-700">
-                                  Kit: ₹{t.kitPrice}
-                                </span>
-                              )}
-                            </td>
-                            <td className="p-3 text-right space-x-1">
-                              <button
-                                type="button"
-                                onClick={() => toggleTestPin(activeGroup, idx)}
-                                className={`px-2 py-1 rounded text-xs font-bold border transition ${
-                                  t.isPinned
-                                    ? "bg-amber-500 text-white border-amber-600"
-                                    : "bg-white text-slate-600 hover:bg-slate-100"
-                                }`}
-                              >
-                                📌
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setEditingTestIdx(idx);
-                                  setEditingTestData({
-                                    name: t.name || "",
-                                    price: t.discountedPrice || t.price || "",
-                                    kitPrice: t.kitPrice || 0,
-                                    refRange: t.refRange || "",
-                                    unit: t.unit || ""
-                                  });
-                                }}
-                                className="px-2 py-1 rounded text-xs font-bold border bg-white text-slate-600 hover:bg-slate-100"
-                              >
-                                Edit
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  handleDeleteTest(activeGroup, idx)
-                                }
-                                className="px-2 py-1 rounded text-xs font-bold border bg-white text-red-500 hover:bg-red-50"
-                              >
-                                ✕
-                              </button>
-                            </td>
-                          </>
-                        )}
-                      </tr>
-                    ))
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    handleDeleteTest(activeGroup, idx)
+                                  }
+                                  className="px-2 py-1 rounded text-xs font-bold border bg-white text-red-500 hover:bg-red-50"
+                                >
+                                  ✕
+                                </button>
+                              </td>
+                            </>
+                          )}
+                        </tr>
+                      );
+                    })
                   )}
                 </tbody>
               </table>
@@ -746,6 +814,7 @@ export function PackagesTab({ packages, categories, fetchData }) {
     price: "",
     discountedPrice: "",
     kitPrice: "",
+    deductKitPrice: true,
     groupName: "Health Packages & Profiles",
     isPinned: true,
     isExclusive: false
@@ -771,6 +840,7 @@ export function PackagesTab({ packages, categories, fetchData }) {
       price: "",
       discountedPrice: "",
       kitPrice: "",
+      deductKitPrice: true,
       groupName: "Health Packages & Profiles",
       isPinned: true,
       isExclusive: false
@@ -786,6 +856,7 @@ export function PackagesTab({ packages, categories, fetchData }) {
       price: pkg.price || "",
       discountedPrice: pkg.discountedPrice || pkg.price || "",
       kitPrice: pkg.kitPrice || "",
+      deductKitPrice: pkg.deductKitPrice !== false,
       groupName: pkg.groupName || "Health Packages & Profiles",
       isPinned: Boolean(pkg.isPinned),
       isExclusive: Boolean(pkg.isExclusive)
@@ -837,6 +908,7 @@ export function PackagesTab({ packages, categories, fetchData }) {
         ? Number(pkgForm.discountedPrice)
         : Number(pkgForm.price),
       kitPrice: Number(pkgForm.kitPrice || 0),
+      deductKitPrice: Boolean(pkgForm.deductKitPrice),
       groupName: pkgForm.groupName || "Health Packages & Profiles",
       isPinned: Boolean(pkgForm.isPinned),
       isExclusive: Boolean(pkgForm.isExclusive),
@@ -867,6 +939,13 @@ export function PackagesTab({ packages, categories, fetchData }) {
   const togglePackageExclusive = async (pkg) => {
     await updateDoc(doc(db, "packages", pkg.id), {
       isExclusive: !pkg.isExclusive
+    });
+    fetchData();
+  };
+
+  const togglePackageKitDeduct = async (pkg) => {
+    await updateDoc(doc(db, "packages", pkg.id), {
+      deductKitPrice: pkg.deductKitPrice === false
     });
     fetchData();
   };
@@ -994,6 +1073,16 @@ export function PackagesTab({ packages, categories, fetchData }) {
           </div>
 
           <div className="space-y-2 bg-slate-50 p-3 rounded-lg border">
+            <label className="flex items-center gap-2 text-xs font-bold text-amber-900 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={pkgForm.deductKitPrice}
+                onChange={(e) =>
+                  setPkgForm({ ...pkgForm, deductKitPrice: e.target.checked })
+                }
+              />
+              🧪 Deduct Kit Price from Doctor Commission
+            </label>
             <label className="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
               <input
                 type="checkbox"
@@ -1130,113 +1219,130 @@ export function PackagesTab({ packages, categories, fetchData }) {
               No packages created yet.
             </p>
           ) : (
-            sortedPackages.map((pkg) => (
-              <div
-                key={pkg.id}
-                className={`p-4 flex flex-wrap justify-between items-start gap-4 transition ${
-                  editingPkgId === pkg.id ? "bg-amber-50/60" : "hover:bg-slate-50"
-                }`}
-              >
-                <div className="flex-1 min-w-[240px]">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h4 className="font-bold text-slate-800 text-base">
-                      📦 {pkg.name}
-                    </h4>
-                    <span className="font-extrabold text-emerald-700 text-sm">
-                      ₹{pkg.discountedPrice || pkg.price}
-                    </span>
-                    {Number(pkg.kitPrice || 0) > 0 && (
-                      <span className="bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold px-2 py-0.5 rounded">
-                        Kit: ₹{pkg.kitPrice}
+            sortedPackages.map((pkg) => {
+              const isDeducting = pkg.deductKitPrice !== false;
+              return (
+                <div
+                  key={pkg.id}
+                  className={`p-4 flex flex-wrap justify-between items-start gap-4 transition ${
+                    editingPkgId === pkg.id
+                      ? "bg-amber-50/60"
+                      : "hover:bg-slate-50"
+                  }`}
+                >
+                  <div className="flex-1 min-w-[240px]">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h4 className="font-bold text-slate-800 text-base">
+                        📦 {pkg.name}
+                      </h4>
+                      <span className="font-extrabold text-emerald-700 text-sm">
+                        ₹{pkg.discountedPrice || pkg.price}
                       </span>
-                    )}
-                    {pkg.isPinned && (
-                      <span className="bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded">
-                        📌 PINNED
-                      </span>
-                    )}
-                    {pkg.isExclusive && (
-                      <span className="bg-purple-100 text-purple-800 border border-purple-300 text-[10px] font-extrabold px-2 py-0.5 rounded">
-                        ✨ EXCLUSIVE SHOWCASE
-                      </span>
-                    )}
-                  </div>
+                      {Number(pkg.kitPrice || 0) > 0 && (
+                        <button
+                          type="button"
+                          title="Click to toggle kit price deduction"
+                          onClick={() => togglePackageKitDeduct(pkg)}
+                          className={`text-[11px] font-bold px-2 py-0.5 rounded border ${
+                            isDeducting
+                              ? "bg-amber-50 text-amber-800 border-amber-300"
+                              : "bg-slate-100 text-slate-400 border-slate-200 line-through"
+                          }`}
+                        >
+                          Kit: ₹{pkg.kitPrice}{" "}
+                          {isDeducting ? "(Deducted)" : "(Ignored)"}
+                        </button>
+                      )}
+                      {pkg.isPinned && (
+                        <span className="bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded">
+                          📌 PINNED
+                        </span>
+                      )}
+                      {pkg.isExclusive && (
+                        <span className="bg-purple-100 text-purple-800 border border-purple-300 text-[10px] font-extrabold px-2 py-0.5 rounded">
+                          ✨ EXCLUSIVE SHOWCASE
+                        </span>
+                      )}
+                    </div>
 
-                  <div className="flex items-center gap-2 mt-2">
-                    <span className="text-xs text-slate-500 font-bold">
-                      Test Group:
-                    </span>
-                    <select
-                      value={pkg.groupName || "Health Packages & Profiles"}
-                      onChange={(e) => updatePackageGroup(pkg, e.target.value)}
-                      className="text-xs border rounded p-1 bg-white font-semibold text-slate-700"
-                    >
-                      <option value="Health Packages & Profiles">
-                        📦 Health Packages &amp; Profiles
-                      </option>
-                      {(categories || []).map((c, i) => {
-                        const title = getSmartGroupName(c, i);
-                        return (
-                          <option key={c.id} value={title}>
-                            📁 {title}
-                          </option>
-                        );
-                      })}
-                    </select>
-                  </div>
-
-                  <div className="flex flex-wrap gap-1 mt-2">
-                    {(pkg.tests || []).map((t, idx) => (
-                      <span
-                        key={idx}
-                        className="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded border"
+                    <div className="flex items-center gap-2 mt-2">
+                      <span className="text-xs text-slate-500 font-bold">
+                        Test Group:
+                      </span>
+                      <select
+                        value={pkg.groupName || "Health Packages & Profiles"}
+                        onChange={(e) =>
+                          updatePackageGroup(pkg, e.target.value)
+                        }
+                        className="text-xs border rounded p-1 bg-white font-semibold text-slate-700"
                       >
-                        {t.name}
-                      </span>
-                    ))}
+                        <option value="Health Packages & Profiles">
+                          📦 Health Packages &amp; Profiles
+                        </option>
+                        {(categories || []).map((c, i) => {
+                          const title = getSmartGroupName(c, i);
+                          return (
+                            <option key={c.id} value={title}>
+                              📁 {title}
+                            </option>
+                          );
+                        })}
+                      </select>
+                    </div>
+
+                    <div className="flex flex-wrap gap-1 mt-2">
+                      {(pkg.tests || []).map((t, idx) => (
+                        <span
+                          key={idx}
+                          className="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded border"
+                        >
+                          {t.name}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => loadPackageForEdit(pkg)}
+                      className="px-2.5 py-1 rounded text-xs font-bold border bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100 transition"
+                    >
+                      ✏️ Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => togglePackagePin(pkg)}
+                      className={`px-2.5 py-1 rounded text-xs font-bold border transition ${
+                        pkg.isPinned
+                          ? "bg-amber-500 text-white border-amber-600"
+                          : "bg-white text-slate-600 hover:bg-slate-100"
+                      }`}
+                    >
+                      {pkg.isPinned ? "📌 Pinned" : "📌 Pin"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => togglePackageExclusive(pkg)}
+                      className={`px-2.5 py-1 rounded text-xs font-bold border transition ${
+                        pkg.isExclusive
+                          ? "bg-purple-600 text-white border-purple-700"
+                          : "bg-white text-slate-600 hover:bg-slate-100"
+                      }`}
+                    >
+                      {pkg.isExclusive ? "✨ Exclusive" : "Routine Profile"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeletePackage(pkg)}
+                      className="px-2.5 py-1 rounded text-xs font-bold border bg-white text-red-500 hover:bg-red-50"
+                    >
+                      Delete
+                    </button>
                   </div>
                 </div>
-
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => loadPackageForEdit(pkg)}
-                    className="px-2.5 py-1 rounded text-xs font-bold border bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100 transition"
-                  >
-                    ✏️ Edit
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => togglePackagePin(pkg)}
-                    className={`px-2.5 py-1 rounded text-xs font-bold border transition ${
-                      pkg.isPinned
-                        ? "bg-amber-500 text-white border-amber-600"
-                        : "bg-white text-slate-600 hover:bg-slate-100"
-                    }`}
-                  >
-                    {pkg.isPinned ? "📌 Pinned" : "📌 Pin"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => togglePackageExclusive(pkg)}
-                    className={`px-2.5 py-1 rounded text-xs font-bold border transition ${
-                      pkg.isExclusive
-                        ? "bg-purple-600 text-white border-purple-700"
-                        : "bg-white text-slate-600 hover:bg-slate-100"
-                    }`}
-                  >
-                    {pkg.isExclusive ? "✨ Exclusive" : "Routine Profile"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleDeletePackage(pkg)}
-                    className="px-2.5 py-1 rounded text-xs font-bold border bg-white text-red-500 hover:bg-red-50"
-                  >
-                    Delete
-                  </button>
-                </div>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
       </div>
