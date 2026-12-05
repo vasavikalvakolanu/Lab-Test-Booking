@@ -27,53 +27,49 @@ export const getSmartGroupName = (cat, idx = 0) => {
   return `Test Group ${idx + 1}`;
 };
 
-// Standard individual tests with separate prices for 1-click seeding
 const COMMON_CLINICAL_GROUPS = [
   {
     name: "Hematology & CBC Tests",
     isPinned: true,
     tests: [
-      { id: "hem_1", name: "Haemoglobin (Hb)", price: 80, discountedPrice: 80, refRange: "13.0 - 17.0", unit: "g/dL", isPinned: true, isPackage: false },
-      { id: "hem_2", name: "Platelet Count", price: 100, discountedPrice: 100, refRange: "1.5 - 4.5", unit: "Lakhs/cumm", isPinned: true, isPackage: false },
-      { id: "hem_3", name: "Total WBC Count", price: 80, discountedPrice: 80, refRange: "4000 - 11000", unit: "/cumm", isPinned: false, isPackage: false },
-      { id: "hem_4", name: "Total RBC Count", price: 80, discountedPrice: 80, refRange: "4.5 - 5.5", unit: "mill/cumm", isPinned: false, isPackage: false },
-      { id: "hem_5", name: "ESR (Erythrocyte Sedimentation Rate)", price: 100, discountedPrice: 100, refRange: "0 - 20", unit: "mm/hr", isPinned: false, isPackage: false }
+      { id: "hem_1", name: "Haemoglobin (Hb)", price: 80, discountedPrice: 80, kitPrice: 15, refRange: "13.0 - 17.0", unit: "g/dL", isPinned: true, isPackage: false },
+      { id: "hem_2", name: "Platelet Count", price: 100, discountedPrice: 100, kitPrice: 20, refRange: "1.5 - 4.5", unit: "Lakhs/cumm", isPinned: true, isPackage: false },
+      { id: "hem_3", name: "Total WBC Count", price: 80, discountedPrice: 80, kitPrice: 15, refRange: "4000 - 11000", unit: "/cumm", isPinned: false, isPackage: false },
+      { id: "hem_4", name: "Total RBC Count", price: 80, discountedPrice: 80, kitPrice: 15, refRange: "4.5 - 5.5", unit: "mill/cumm", isPinned: false, isPackage: false },
+      { id: "hem_5", name: "ESR (Erythrocyte Sedimentation Rate)", price: 100, discountedPrice: 100, kitPrice: 15, refRange: "0 - 20", unit: "mm/hr", isPinned: false, isPackage: false }
     ]
   },
   {
     name: "Diabetes & Sugar Tests",
     isPinned: true,
     tests: [
-      { id: "dia_1", name: "Fasting Blood Sugar (FBS)", price: 60, discountedPrice: 60, refRange: "70 - 100", unit: "mg/dL", isPinned: true, isPackage: false },
-      { id: "dia_2", name: "Post Prandial Blood Sugar (PPBS)", price: 60, discountedPrice: 60, refRange: "70 - 140", unit: "mg/dL", isPinned: true, isPackage: false },
-      { id: "dia_3", name: "Random Blood Sugar (RBS)", price: 60, discountedPrice: 60, refRange: "70 - 140", unit: "mg/dL", isPinned: true, isPackage: false },
-      { id: "dia_4", name: "HbA1c (Glycosylated Haemoglobin)", price: 400, discountedPrice: 400, refRange: "4.0 - 5.6", unit: "%", isPinned: true, isPackage: false }
+      { id: "dia_1", name: "Fasting Blood Sugar (FBS)", price: 60, discountedPrice: 60, kitPrice: 10, refRange: "70 - 100", unit: "mg/dL", isPinned: true, isPackage: false },
+      { id: "dia_2", name: "Post Prandial Blood Sugar (PPBS)", price: 60, discountedPrice: 60, kitPrice: 10, refRange: "70 - 140", unit: "mg/dL", isPinned: true, isPackage: false },
+      { id: "dia_3", name: "Random Blood Sugar (RBS)", price: 60, discountedPrice: 60, kitPrice: 10, refRange: "70 - 140", unit: "mg/dL", isPinned: true, isPackage: false },
+      { id: "dia_4", name: "HbA1c (Glycosylated Haemoglobin)", price: 400, discountedPrice: 400, kitPrice: 120, refRange: "4.0 - 5.6", unit: "%", isPinned: true, isPackage: false }
     ]
   },
   {
     name: "Lipid / Cholesterol Tests",
     isPinned: false,
     tests: [
-      { id: "lip_1", name: "Total Cholesterol", price: 150, discountedPrice: 150, refRange: "< 200", unit: "mg/dL", isPinned: true, isPackage: false },
-      { id: "lip_2", name: "Triglycerides", price: 150, discountedPrice: 150, refRange: "< 150", unit: "mg/dL", isPinned: false, isPackage: false },
-      { id: "lip_3", name: "HDL Cholesterol", price: 150, discountedPrice: 150, refRange: "> 40", unit: "mg/dL", isPinned: false, isPackage: false },
-      { id: "lip_4", name: "LDL Cholesterol", price: 150, discountedPrice: 150, refRange: "< 100", unit: "mg/dL", isPinned: false, isPackage: false }
+      { id: "lip_1", name: "Total Cholesterol", price: 150, discountedPrice: 150, kitPrice: 30, refRange: "< 200", unit: "mg/dL", isPinned: true, isPackage: false },
+      { id: "lip_2", name: "Triglycerides", price: 150, discountedPrice: 150, kitPrice: 30, refRange: "< 150", unit: "mg/dL", isPinned: false, isPackage: false },
+      { id: "lip_3", name: "HDL Cholesterol", price: 150, discountedPrice: 150, kitPrice: 35, refRange: "> 40", unit: "mg/dL", isPinned: false, isPackage: false },
+      { id: "lip_4", name: "LDL Cholesterol", price: 150, discountedPrice: 150, kitPrice: 35, refRange: "< 100", unit: "mg/dL", isPinned: false, isPackage: false }
     ]
   },
   {
     name: "Urine & Stool Analysis Tests",
     isPinned: false,
     tests: [
-      { id: "uri_1", name: "Urine Sugar Random", price: 60, discountedPrice: 60, refRange: "Nil", unit: "", isPinned: true, isPackage: false },
-      { id: "uri_2", name: "Urine Albumin", price: 60, discountedPrice: 60, refRange: "Nil", unit: "", isPinned: false, isPackage: false },
-      { id: "uri_3", name: "Urine Routine & Microscopy", price: 120, discountedPrice: 120, refRange: "Normal", unit: "", isPinned: true, isPackage: false }
+      { id: "uri_1", name: "Urine Sugar Random", price: 60, discountedPrice: 60, kitPrice: 10, refRange: "Nil", unit: "", isPinned: true, isPackage: false },
+      { id: "uri_2", name: "Urine Albumin", price: 60, discountedPrice: 60, kitPrice: 10, refRange: "Nil", unit: "", isPinned: false, isPackage: false },
+      { id: "uri_3", name: "Urine Routine & Microscopy", price: 120, discountedPrice: 120, kitPrice: 20, refRange: "Normal", unit: "", isPinned: true, isPackage: false }
     ]
   }
 ];
 
-// ==========================================
-// TAB 1: TEST GROUPS & INDIVIDUAL TESTS
-// ==========================================
 export function CatalogTab({ categories, fetchData }) {
   const [newGroupName, setNewGroupName] = useState("");
   const [newGroupPinned, setNewGroupPinned] = useState(false);
@@ -82,6 +78,7 @@ export function CatalogTab({ categories, fetchData }) {
   const [testForm, setTestForm] = useState({
     name: "",
     price: "",
+    kitPrice: "",
     refRange: "",
     unit: "",
     isPinned: false
@@ -94,6 +91,7 @@ export function CatalogTab({ categories, fetchData }) {
   const [editingTestData, setEditingTestData] = useState({
     name: "",
     price: "",
+    kitPrice: "",
     refRange: "",
     unit: ""
   });
@@ -133,7 +131,7 @@ export function CatalogTab({ categories, fetchData }) {
   const handleSeedCommonGroups = async () => {
     if (
       !window.confirm(
-        "Add standard individual test groups (CBC parameters, Sugar, Lipid, Urine tests) with default individual prices? You can edit or remove any of them afterward."
+        "Add standard individual test groups (CBC parameters, Sugar, Lipid, Urine tests) with default prices & kit prices?"
       )
     ) {
       return;
@@ -209,6 +207,7 @@ export function CatalogTab({ categories, fetchData }) {
       name: testForm.name.trim(),
       price: Number(testForm.price),
       discountedPrice: Number(testForm.price),
+      kitPrice: Number(testForm.kitPrice || 0),
       refRange: testForm.refRange.trim() || "-",
       unit: testForm.unit.trim() || "",
       isPinned: Boolean(testForm.isPinned),
@@ -224,6 +223,7 @@ export function CatalogTab({ categories, fetchData }) {
     setTestForm({
       name: "",
       price: "",
+      kitPrice: "",
       refRange: "",
       unit: "",
       isPinned: false
@@ -252,6 +252,7 @@ export function CatalogTab({ categories, fetchData }) {
             name: editingTestData.name.trim(),
             price: Number(editingTestData.price),
             discountedPrice: Number(editingTestData.price),
+            kitPrice: Number(editingTestData.kitPrice || 0),
             refRange: editingTestData.refRange.trim() || "-",
             unit: editingTestData.unit.trim() || ""
           }
@@ -279,7 +280,6 @@ export function CatalogTab({ categories, fetchData }) {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-      {/* LEFT COLUMN (5 Cols): Test Groups List & Pinning */}
       <div className="lg:col-span-5 space-y-6">
         <div className="bg-white p-5 rounded-xl border shadow-sm">
           <div className="flex justify-between items-center mb-3">
@@ -452,7 +452,6 @@ export function CatalogTab({ categories, fetchData }) {
         </div>
       </div>
 
-      {/* RIGHT COLUMN (7 Cols): Individual Tests in Selected Group */}
       <div className="lg:col-span-7 space-y-6">
         {!activeGroup ? (
           <div className="bg-white p-10 rounded-xl border text-center text-slate-400">
@@ -468,17 +467,17 @@ export function CatalogTab({ categories, fetchData }) {
                 </span>
               </h3>
               <p className="text-xs text-slate-500 mb-4">
-                Add any standalone test (including individual parameters like
-                Total Cholesterol or Haemoglobin) with its separate price.
+                Set the standalone Test Price and optional Kit Price (deducted
+                when calculating Doctor Commission).
               </p>
 
               <form
                 onSubmit={handleAddTest}
-                className="grid grid-cols-1 sm:grid-cols-3 gap-3"
+                className="grid grid-cols-1 sm:grid-cols-4 gap-3"
               >
                 <input
                   type="text"
-                  placeholder="Test Name (e.g. Total Cholesterol, Platelet Count)"
+                  placeholder="Test Name (e.g. Total Cholesterol)"
                   value={testForm.name}
                   onChange={(e) =>
                     setTestForm({ ...testForm, name: e.target.value })
@@ -488,13 +487,23 @@ export function CatalogTab({ categories, fetchData }) {
                 />
                 <input
                   type="number"
-                  placeholder="Separate Price (₹)"
+                  placeholder="Test Price (₹)"
                   value={testForm.price}
                   onChange={(e) =>
                     setTestForm({ ...testForm, price: e.target.value })
                   }
                   className="p-2.5 border rounded-lg text-sm outline-none focus:border-slate-800"
                   required
+                />
+                <input
+                  type="number"
+                  min="0"
+                  placeholder="Kit Price (₹)"
+                  value={testForm.kitPrice}
+                  onChange={(e) =>
+                    setTestForm({ ...testForm, kitPrice: e.target.value })
+                  }
+                  className="p-2.5 border border-amber-300 bg-amber-50/40 rounded-lg text-sm outline-none focus:border-slate-800"
                 />
                 <input
                   type="text"
@@ -507,15 +516,15 @@ export function CatalogTab({ categories, fetchData }) {
                 />
                 <input
                   type="text"
-                  placeholder="Unit (e.g. mg/dL, g/dL, %)"
+                  placeholder="Unit (e.g. mg/dL, g/dL)"
                   value={testForm.unit}
                   onChange={(e) =>
                     setTestForm({ ...testForm, unit: e.target.value })
                   }
-                  className="p-2.5 border rounded-lg text-sm outline-none focus:border-slate-800"
+                  className="sm:col-span-2 p-2.5 border rounded-lg text-sm outline-none focus:border-slate-800"
                 />
 
-                <div className="sm:col-span-3 flex items-center justify-between pt-2">
+                <div className="sm:col-span-4 flex items-center justify-between pt-2">
                   <label className="flex items-center gap-2 text-xs font-bold text-slate-600 cursor-pointer">
                     <input
                       type="checkbox"
@@ -549,7 +558,7 @@ export function CatalogTab({ categories, fetchData }) {
                   <tr>
                     <th className="p-3">Test Name</th>
                     <th className="p-3">Ref Range &amp; Unit</th>
-                    <th className="p-3">Price</th>
+                    <th className="p-3">Price / Kit</th>
                     <th className="p-3 text-right">Actions</th>
                   </tr>
                 </thead>
@@ -591,34 +600,49 @@ export function CatalogTab({ categories, fetchData }) {
                                   })
                                 }
                                 className="p-1.5 border rounded text-xs"
-                                placeholder="Price"
+                                placeholder="Test Price (₹)"
                               />
                               <input
-                                type="text"
-                                value={editingTestData.refRange}
+                                type="number"
+                                min="0"
+                                value={editingTestData.kitPrice}
                                 onChange={(e) =>
                                   setEditingTestData({
                                     ...editingTestData,
-                                    refRange: e.target.value
+                                    kitPrice: e.target.value
                                   })
                                 }
-                                className="p-1.5 border rounded text-xs"
-                                placeholder="Ref Range"
+                                className="p-1.5 border border-amber-300 bg-amber-50/50 rounded text-xs"
+                                placeholder="Kit Price (₹)"
                               />
                             </div>
-                            <div className="flex justify-between items-center">
-                              <input
-                                type="text"
-                                value={editingTestData.unit}
-                                onChange={(e) =>
-                                  setEditingTestData({
-                                    ...editingTestData,
-                                    unit: e.target.value
-                                  })
-                                }
-                                className="p-1.5 border rounded text-xs w-40"
-                                placeholder="Unit (mg/dL)"
-                              />
+                            <div className="flex flex-wrap justify-between items-center gap-2">
+                              <div className="flex gap-2">
+                                <input
+                                  type="text"
+                                  value={editingTestData.refRange}
+                                  onChange={(e) =>
+                                    setEditingTestData({
+                                      ...editingTestData,
+                                      refRange: e.target.value
+                                    })
+                                  }
+                                  className="p-1.5 border rounded text-xs w-40"
+                                  placeholder="Ref Range"
+                                />
+                                <input
+                                  type="text"
+                                  value={editingTestData.unit}
+                                  onChange={(e) =>
+                                    setEditingTestData({
+                                      ...editingTestData,
+                                      unit: e.target.value
+                                    })
+                                  }
+                                  className="p-1.5 border rounded text-xs w-28"
+                                  placeholder="Unit (mg/dL)"
+                                />
+                              </div>
                               <div className="space-x-2">
                                 <button
                                   type="button"
@@ -652,8 +676,15 @@ export function CatalogTab({ categories, fetchData }) {
                             <td className="p-3 text-xs font-mono text-slate-600">
                               {t.refRange || "-"} {t.unit || ""}
                             </td>
-                            <td className="p-3 font-bold text-emerald-700">
-                              ₹{t.discountedPrice || t.price || 0}
+                            <td className="p-3">
+                              <span className="font-bold text-emerald-700 block">
+                                ₹{t.discountedPrice || t.price || 0}
+                              </span>
+                              {Number(t.kitPrice || 0) > 0 && (
+                                <span className="text-[11px] font-semibold text-amber-700">
+                                  Kit: ₹{t.kitPrice}
+                                </span>
+                              )}
                             </td>
                             <td className="p-3 text-right space-x-1">
                               <button
@@ -674,6 +705,7 @@ export function CatalogTab({ categories, fetchData }) {
                                   setEditingTestData({
                                     name: t.name || "",
                                     price: t.discountedPrice || t.price || "",
+                                    kitPrice: t.kitPrice || 0,
                                     refRange: t.refRange || "",
                                     unit: t.unit || ""
                                   });
@@ -707,15 +739,13 @@ export function CatalogTab({ categories, fetchData }) {
   );
 }
 
-// ==========================================
-// TAB 2: HEALTH PACKAGES & PROFILES MANAGER (WITH FULL EDITING)
-// ==========================================
 export function PackagesTab({ packages, categories, fetchData }) {
   const [editingPkgId, setEditingPkgId] = useState(null);
   const [pkgForm, setPkgForm] = useState({
     name: "",
     price: "",
     discountedPrice: "",
+    kitPrice: "",
     groupName: "Health Packages & Profiles",
     isPinned: true,
     isExclusive: false
@@ -740,6 +770,7 @@ export function PackagesTab({ packages, categories, fetchData }) {
       name: "",
       price: "",
       discountedPrice: "",
+      kitPrice: "",
       groupName: "Health Packages & Profiles",
       isPinned: true,
       isExclusive: false
@@ -754,6 +785,7 @@ export function PackagesTab({ packages, categories, fetchData }) {
       name: pkg.name || "",
       price: pkg.price || "",
       discountedPrice: pkg.discountedPrice || pkg.price || "",
+      kitPrice: pkg.kitPrice || "",
       groupName: pkg.groupName || "Health Packages & Profiles",
       isPinned: Boolean(pkg.isPinned),
       isExclusive: Boolean(pkg.isExclusive)
@@ -804,6 +836,7 @@ export function PackagesTab({ packages, categories, fetchData }) {
       discountedPrice: pkgForm.discountedPrice
         ? Number(pkgForm.discountedPrice)
         : Number(pkgForm.price),
+      kitPrice: Number(pkgForm.kitPrice || 0),
       groupName: pkgForm.groupName || "Health Packages & Profiles",
       isPinned: Boolean(pkgForm.isPinned),
       isExclusive: Boolean(pkgForm.isExclusive),
@@ -854,7 +887,6 @@ export function PackagesTab({ packages, categories, fetchData }) {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-      {/* LEFT: Create or Edit Package */}
       <div className="lg:col-span-5 bg-white p-6 rounded-xl border shadow-sm self-start">
         <div className="flex justify-between items-center mb-4">
           <h3 className="font-bold text-slate-800">
@@ -890,7 +922,7 @@ export function PackagesTab({ packages, categories, fetchData }) {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-3 gap-2.5">
             <div>
               <label className="block text-xs font-bold text-slate-500 mb-1">
                 MRP PRICE (₹)
@@ -917,6 +949,21 @@ export function PackagesTab({ packages, categories, fetchData }) {
                   setPkgForm({ ...pkgForm, discountedPrice: e.target.value })
                 }
                 className="w-full p-2.5 border rounded-lg text-sm outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-amber-800 mb-1">
+                KIT PRICE (₹)
+              </label>
+              <input
+                type="number"
+                min="0"
+                placeholder="0"
+                value={pkgForm.kitPrice}
+                onChange={(e) =>
+                  setPkgForm({ ...pkgForm, kitPrice: e.target.value })
+                }
+                className="w-full p-2.5 border border-amber-300 bg-amber-50/40 rounded-lg text-sm outline-none"
               />
             </div>
           </div>
@@ -969,7 +1016,6 @@ export function PackagesTab({ packages, categories, fetchData }) {
             </label>
           </div>
 
-          {/* Sub-Parameters Builder & Inline Editor */}
           <div className="border-t pt-4">
             <label className="block text-xs font-bold text-slate-600 mb-1">
               INCLUDED PARAMETERS ({subTests.length})
@@ -1071,7 +1117,6 @@ export function PackagesTab({ packages, categories, fetchData }) {
         </form>
       </div>
 
-      {/* RIGHT: Package List */}
       <div className="lg:col-span-7 bg-white rounded-xl border shadow-sm overflow-hidden self-start">
         <div className="p-4 bg-slate-50 border-b flex justify-between items-center">
           <h3 className="font-bold text-slate-800 text-sm">
@@ -1100,6 +1145,11 @@ export function PackagesTab({ packages, categories, fetchData }) {
                     <span className="font-extrabold text-emerald-700 text-sm">
                       ₹{pkg.discountedPrice || pkg.price}
                     </span>
+                    {Number(pkg.kitPrice || 0) > 0 && (
+                      <span className="bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold px-2 py-0.5 rounded">
+                        Kit: ₹{pkg.kitPrice}
+                      </span>
+                    )}
                     {pkg.isPinned && (
                       <span className="bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded">
                         📌 PINNED
